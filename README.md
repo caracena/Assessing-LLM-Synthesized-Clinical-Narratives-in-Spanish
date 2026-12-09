@@ -35,8 +35,19 @@ Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish/
 │   │   ├── achs_pseudo__train_only.json   # Leak-free train-only seed IDs for ACHS
 │   │   └── achs_pseudo_to_masked_mapping.json # Mapping between ACHS pseudo and BRAT IDs
 │   └── splits/
-│       ├── achs__seed42.json              # Leak-free quarantined 80/10/10 ACHS split IDs
-│       └── carmen_i__seed42.json          # Fixed 80/10/10 CARMEN-I benchmark split IDs
+│       ├── achs__seed42.json              # Fixed 80/10/10 ACHS split IDs (seed42)
+│       ├── achs__5fold.json               # Stratified 5-fold CV splits for ACHS NER
+│       ├── carmen_i__seed42.json          # Fixed 80/10/10 CARMEN-I split IDs (seed42)
+│       └── carmen_i__5fold.json           # Stratified 5-fold CV splits for CARMEN-I NER
+├── experiments/                           # Strict v2/v3 audit, compute-matching & 5-fold eval suite
+│   ├── audit_seed_test_overlap.py         # Seed-to-evaluation overlap diagnostics
+│   ├── audit_synthetic_overlap_v2.py      # 3-gram novelty, carryover & concept density audit
+│   ├── common.py                          # Shared BRAT, normalization & shingle utilities
+│   ├── jev_reference_and_second_judge.py  # Dual-judge (Jev-1.13 + Mistral-Small-24B) + REAL notes
+│   ├── make_splits.py                     # Stratified 5-fold and quarantined split generator
+│   ├── match_compute.py                   # Optimizer-step matching across CPT corpora
+│   ├── ner_eval_v2.py                     # Corrected word-level BRAT NER trainer/evaluator
+│   └── stats_v2.py                        # Paired t-tests (Holm-Bonferroni) & document bootstrap CIs
 └── scripts/
     ├── dataset_registry.py                # Dataset catalog & train-only seed extraction
     ├── corpus_normalizer.py               # Corpus normalization helper
@@ -47,10 +58,12 @@ Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish/
     ├── mix_corpus.py                      # Step 2: Combine clinical/synthetic CSV with CoWeSe
     ├── build_ablation_density_corpus.py   # Step 2: Construct N=1 and N=5 density ablations
     ├── build_corpus_real_seeds.py         # Step 2: Construct Real Seeds control (Appendix B)
+    ├── decontaminate_v3_strict.py         # Step 2.5: Strict NFKD/mask-free test decontamination
+    ├── verify_v3_zero_leakage.py          # Step 2.5: Mandatory assert TOTAL_LEAKS == 0 verifier
     ├── pretraining_mlm.py                 # Step 3: Continual Pre-Training (MLM)
     ├── benchmark.py                       # Step 4: Public Hugging Face NER benchmarks
     ├── benchmark_cls.py                   # Step 4: Clinical sequence classification (CARES-A/C)
-    ├── finetune_eval.py                   # Step 4: Local BRAT NER benchmarks (CARMEN-I, ACHS)
+    ├── finetune_eval.py                   # Step 4: Local BRAT NER benchmarks (legacy)
     ├── eval_suite.sh                      # Step 4: Full 9-benchmark evaluation wrapper
     ├── analyze_privacy_memorization.py    # Step 5: Verbatim k-gram overlap & LCS audit (Figs. 7-8)
     ├── audit_pii_leakage.py               # Step 5: PII/PHI pattern leakage audit (Table 6)
@@ -253,9 +266,61 @@ python scripts/mix_corpus.py \
 
 ---
 
-## Step 3 — Continual Pre-Training (MLM)
+## Step 2.5 — Strict Zero-Leakage Decontamination & Verification Gate (v3)
 
-Continually pre-train `FacebookAI/xlm-roberta-large` for 3.0 full epochs with sliding-window chunking (`max_seq_length = 512`, `stride = 128`), dynamic 15% MLM masking, `lr = 2e-5`, `batch_size = 32`, `weight_decay = 0.1`, `warmup_ratio = 0.1`, `val_split = 0.05`, and BF16 precision:
+To guarantee `0.0%` leakage from generation seeds, in-context RAG exemplars, synthetic outputs, and `CoWeSe` into any downstream test target, run `scripts/decontaminate_v3_strict.py` followed by the mandatory verification gate `scripts/verify_v3_zero_leakage.py`:
+
+```bash
+# 1. Normalize (NFKD accent-free, __Mask__-free), deduplicate cross-corpus copies,
+#    and purge all 9 benchmark test targets (100% of CARMEN-I & ACHS + official test splits)
+python scripts/decontaminate_v3_strict.py \
+  --carmen-dir ~/datasets/carmen/CARMEN-I/ann/masked/ner \
+  --achs-dir ~/datasets/achs/masked_achs-privacy_corpus \
+  --cowese-csv data/cowese/cowese_prepared.csv \
+  --report-out results/v3_audit/decontam_v3_report.json
+
+# 2. Hard gate: independently scans all 4 clean master CSVs against all 9 benchmarks (assert TOTAL_LEAKS == 0)
+python scripts/verify_v3_zero_leakage.py \
+  --carmen-dir ~/datasets/carmen/CARMEN-I/ann/masked/ner \
+  --achs-dir ~/datasets/achs/masked_achs-privacy_corpus
+```
+
+After NFKD normalized deduplication (`825` `<15`-word entries and `2,646` cross-corpus copies across `ClinText-SP` removed) and test/ACHS exclusion (`4,645` overlapping seed entries removed), strict cleaning yields:
+
+| Source (`corpus/por_source/`) | Raw | `<15w` | Norm. Cross-Corpus Dup | Test/ACHS Excluded | Clean Real Seeds | Clean Synth 27B (`N=10`) | Clean Synth 8B (`N=10`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `livingner` | `13,443` | `0` | `1,385` | `1,555` | `10,503` | `82,453` | `81,407` |
+| `chilean_waiting_list` | `8,991` | `800` | `15` | `0` | `8,176` | `74,248` | `79,289` |
+| `achs_pseudo` | `2,841` | `25` | `0` | `717` | `2,099` | `15,452` | `13,961` |
+| `cares` | `3,219` | `0` | `2` | `1,183` | `2,034` | `5,512` | `3,712` |
+| `cantemist` | `1,298` | `0` | `0` | `383` | `915` | `3,074` | `3,128` |
+| `e3c` | `504` | `0` | `0` | `3` | `501` | `4,922` | `4,901` |
+| `jart` | `519` | `0` | `0` | `32` | `487` | `4,025` | `4,048` |
+| `cardioccc` | `508` | `0` | `0` | `65` | `443` | `2,896` | `2,789` |
+| `reccmi` | `376` | `0` | `0` | `9` | `367` | `3,291` | `3,270` |
+| `meddoplace` | `1,000` | `0` | `806` | `136` | `58` | `5,537` | `5,521` |
+| `adolescere` | `49` | `0` | `0` | `0` | `49` | `485` | `490` |
+| `atadolcc` | `48` | `0` | `0` | `0` | `48` | `478` | `480` |
+| `spaccc` | `1,000` | `0` | `438` | `562` | `0` | `310` | `310` |
+| **Total Clean Clinical** | **`33,796`** | **`825`** | **`2,646`** | **`4,645`** | **`25,680`** | **`202,683`** *(`N=5`: 106,670; `N=1`: 21,845)* | **`203,306`** *(`N=5`: 105,257; `N=1`: 21,523)* |
+
+Scrubbed `CoWeSe` retains `251,510` documents (`7` leaked documents and `31` normalized duplicates removed), with **`TOTAL_LEAKS = 0`** verified across all four clean master corpora and all nine benchmarks.
+
+---
+
+## Step 3 — Continual Pre-Training (MLM) & Compute Matching
+
+Compute the exact number of epochs needed so the `Real Seeds` control matches the optimizer step budget of `Flagship 27B (N=10)` (`454,193` total documents with clean `CoWeSe` $\rightarrow$ `66,378` optimizer steps across `3.0` epochs; `Real Seeds` `277,190` documents $\rightarrow$ **`4.454` epochs**):
+
+```bash
+python experiments/match_compute.py \
+  --target-corpus runs/v3_clean/train_27b_n10_cowese.csv \
+  --control-corpus runs/v3_clean/train_real_seeds_cowese.csv \
+  --target-epochs 3.0 --batch-size 32 --world-size 1 \
+  --out results/v3_audit/compute_matching_v3.json
+```
+
+Continually pre-train `FacebookAI/xlm-roberta-large` for 3.0 full epochs (or `4.454` epochs for the compute-matched `Real Seeds` control) with sliding-window chunking (`max_seq_length = 512`, `stride = 128`), dynamic 15% MLM masking, `lr = 2e-5`, `batch_size = 32`, `weight_decay = 0.1`, `warmup_ratio = 0.1`, `val_split = 0.05`, and BF16 precision:
 
 ```bash
 python scripts/pretraining_mlm.py \
@@ -289,31 +354,44 @@ bash scripts/eval_suite.sh runs/clinical-synth-27b-n10/final results/results_mas
 
 Or run each block individually:
 
-### 4.1 Target Clinical NER Benchmarks (`ACHS`, `CARMEN-I` — Multi-Seed `42, 123, 2024, 777, 1337`)
+### 4.1 Corrected Word-Level 5-Fold Clinical NER Benchmarks (`CARMEN-I`, `ACHS`)
 
-*(Note: `finetune_eval.py` preserves exact CRLF BRAT character offsets (`newline=""`), applies sliding-window tokenization (`--max-length 512 --stride 128`) with non-overlapping document-level BIO reconstruction so long EHR narratives are never truncated, and defaults to `--split-file auto`, loading the fixed splits in `configs/splits/achs__seed42.json` and `configs/splits/carmen_i__seed42.json` across seeds. All downstream scripts write to a unified 12-column CSV schema.)*
+For strictly leak-free target evaluation without tokenizer-dependent F1 differences, CRLF offset drift, or 512-token truncation, run `experiments/ner_eval_v2.py` across the stratified 5-fold splits (`configs/splits/carmen_i__5fold.json` and `configs/splits/achs__5fold.json`):
 
 ```bash
-for DATASET in carmen_i achs; do
-  for SEED in 42 123 2024 777 1337; do
-    python scripts/finetune_eval.py \
-      --base-model runs/clinical-synth-27b-n10/final \
-      --dataset ${DATASET} \
-      --epochs 15 \
-      --batch-size 16 \
-      --learning-rate 2e-5 \
-      --weight-decay 0.01 \
-      --seed ${SEED} \
-      --results-csv results/results_master_benchmark.csv
-  done
+for FOLD in 0 1 2 3 4; do
+  python experiments/ner_eval_v2.py \
+    --base-model runs/v3_clean/flagship-27b-n10/final \
+    --brat-dir ~/datasets/carmen/CARMEN-I/ann/masked/ner \
+    --dataset-name carmen_i \
+    --fold-file configs/splits/carmen_i__5fold.json \
+    --fold ${FOLD} --seed 42 --epochs 15 --batch-size 16 \
+    --learning-rate 2e-5 --weight-decay 0.01 \
+    --max-length 512 --stride 128 \
+    --results-csv results/v3/ner_carmen_achs_5fold.csv \
+    --perdoc-dir results/v3/perdoc
 done
 ```
 
-### 4.2 Public Biomedical NER Shared Tasks (Hugging Face)
+Compute paired *t*-tests with Holm-Bonferroni correction and paired document-level bootstrap confidence intervals (`5,000` resamples) via `experiments/stats_v2.py`:
+
+```bash
+python experiments/stats_v2.py \
+  --results-csv results/v3/ner_carmen_achs_5fold.csv \
+  --target runs/v3_clean/flagship-27b-n10/final \
+  --baselines FacebookAI/xlm-roberta-large IIC/RigoBERTa-Clinical llange/xlm-roberta-large-spanish-clinical runs/v3_clean/real-seeds-matched/final \
+  --out-dir results/v3/stats
+```
+
+> *(Legacy fixed-split multi-seed runner `scripts/finetune_eval.py` is retained for single-seed ablations and 10%/25%/50%/100% learning-curve baselines.)*
+
+### 4.2 Public Biomedical NER Shared Tasks & Pretraining Exposure Notes
+
+On the seven public shared tasks (`cantemist`, `livingner1`, `pharmaconer`, `meddocan`, `distemist`, `caresA`, `caresC`), models are evaluated strictly on the **fixed official `test` partition** (rather than 5-fold CV, because their official `train` splits belong to `ClinText-SP`). Clean `v3` encoders have `0.0%` test leakage across all seven benchmarks, whereas `CLIN-X-ES` had SciELO/MeSpEn source exposure on the five IberLEF NER collections (2022) and `RigoBERTa-Clinical` had `ClinText-SP` source exposure (2025).
 
 ```bash
 python scripts/benchmark.py \
-  --models runs/clinical-synth-27b-n10/final FacebookAI/xlm-roberta-large IIC/RigoBERTa-Clinical \
+  --models runs/v3_clean/flagship-27b-n10/final FacebookAI/xlm-roberta-large IIC/RigoBERTa-Clinical \
   --datasets cantemist livingner1 pharmaconer meddocan distemist \
   --num-train-epochs 15 \
   --per-device-train-batch-size 16 \
@@ -321,7 +399,7 @@ python scripts/benchmark.py \
   --learning-rate 2e-5 \
   --weight-decay 0.01 \
   --warmup-steps 100 \
-  --seeds 42 \
+  --seeds 42 123 2024 \
   --results-csv results/results_master_benchmark.csv
 ```
 
@@ -378,11 +456,11 @@ python scripts/analyze_corpus_diversity.py
 python scripts/analyze_clinical_novelty.py --dataset achs_pseudo --max-cases 3000
 ```
 
-### 5.3 Blinded Clinical Quality Evaluation with `TypeSafe Jev-1.13`
+### 5.3 Blinded Dual-Judge Clinical Quality Evaluation (`Jev-1.13` & `Mistral-Small-24B`)
 
-Evaluates balanced synthetic clinical notes across four 5-point criteria (*Clinical Plausibility*, *Professional Medical Register*, *Internal Consistency*, and *Document Completeness*) and generates Figure 5 (`--per-source 10` samples `N=260`; `--per-source 200` samples `N=5,200`; unavailable restricted sources such as `achs_pseudo` are skipped automatically). Both `extract_geval_sample_5200.py` and `run_jev_eval.py` also support single-generator evaluation when only `8B` or only `27B` outputs are present, in addition to paired `8B` vs `27B` comparison.
+Evaluates balanced synthetic clinical notes (`N=130` for 27B and `N=130` for 8B) alongside `N=120` authentic clinical reference notes across four 5-point criteria (*Clinical Plausibility*, *Professional Medical Register*, *Internal Consistency*, and *Document Completeness*) using both `TypeSafe Jev-1.13` and an independent external LLM judge (`mistralai/mistral-small-24b-instruct-2501`):
 
-> **API Key Required:** Export `OPENROUTER_API_KEY` before running `run_jev_eval.py`.
+> **API Key Required:** Export `OPENROUTER_API_KEY` before running `run_jev_eval.py` or `experiments/jev_reference_and_second_judge.py`.
 
 ```bash
 export OPENROUTER_API_KEY="your_openrouter_api_key"
@@ -394,6 +472,17 @@ python scripts/extract_geval_sample_5200.py --per-source 200
 python scripts/run_jev_eval.py \
   --input-file results/geval_sample_data_5200.json \
   --max-workers 16
+
+# 3. Cross-check with authentic reference notes + second judge (Mistral-Small-24B)
+python experiments/jev_reference_and_second_judge.py \
+  --real-seeds-csv corpus_gigante/maestro_real_seeds__v3clean.csv \
+  --jev-csv results/cheap/judges/jev_scores.csv
+```
+
+Additional synthetic-vs-seed and cross-pool 3-gram novelty / proper-name carryover checks are run via:
+
+```bash
+python experiments/audit_synthetic_overlap_v2.py
 ```
 
 ### 5.4 Statistical Significance & Main Figures
