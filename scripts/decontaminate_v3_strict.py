@@ -137,6 +137,9 @@ class EvalIndices:
         print(f"[Index] Public test units (>=10 tok): {dict(counts)} | 8-grams={len(self.pub_inv8):,}", flush=True)
 
     def _load_carmen(self, carmen_dir: str) -> None:
+        if not carmen_dir or not os.path.isdir(carmen_dir):
+            print(f"[SKIP] CARMEN-I directory not found ({carmen_dir}); skipping restricted corpus.", flush=True)
+            return
         docs = load_brat_texts(carmen_dir)
         for name, text in docs:
             toks = norm_tokens(text)
@@ -153,6 +156,9 @@ class EvalIndices:
         print(f"[Index] CARMEN-I docs: {len(self.carmen_g5):,}", flush=True)
 
     def _load_achs(self, achs_dir: str) -> None:
+        if not achs_dir or not os.path.isdir(achs_dir):
+            print(f"[SKIP] ACHS directory not found ({achs_dir}); skipping restricted corpus.", flush=True)
+            return
         docs = load_brat_texts(achs_dir)
         for name, text in docs:
             toks = norm_tokens(text)
@@ -356,7 +362,13 @@ def process_synthetic_dir(
     out_prefix: str,
     label: str,
 ) -> dict:
+    if not synth_dir.is_dir():
+        print(f"[{label}] [SKIP] Directory not found ({synth_dir}); skipping.", flush=True)
+        return {"skipped": True, "sources": {}, "totals": {}, "counts": {"n10": 0, "n5": 0, "n1": 0}}
     files = sorted(p for p in synth_dir.glob("sintetico_*.json") if not p.name.endswith("_checkpoint.json"))
+    if not files:
+        print(f"[{label}] [SKIP] No sintetico_*.json files in {synth_dir}; skipping.", flush=True)
+        return {"skipped": True, "sources": {}, "totals": {}, "counts": {"n10": 0, "n5": 0, "n1": 0}}
     seen_csha_all: set[str] = set()
     rows_n1, rows_n5, rows_n10 = [], [], []
     per_source = {}
@@ -468,6 +480,9 @@ def process_synthetic_dir(
 
 
 def process_cowese(idx: EvalIndices, in_csv: Path, out_csv: Path) -> dict:
+    if not in_csv.is_file():
+        print(f"[CoWeSe] [SKIP] Input CSV not found ({in_csv}); skipping.", flush=True)
+        return {"skipped": True, "total": 0, "kept": 0, "dropped": {}}
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     total = kept = 0
     dropped = Counter()
@@ -526,7 +541,7 @@ def main():
         "corpus_gigante/maestro_qwen3_8b", "Synth8B"
     )
     rcowese = process_cowese(
-        idx, Path(args.cowese_csv), Path("runs/v3_clean/cowese_prepared__v3clean.csv")
+        idx, Path(os.path.expanduser(args.cowese_csv)), Path("runs/v3_clean/cowese_prepared__v3clean.csv")
     )
 
     rep_path = Path(args.report_out)

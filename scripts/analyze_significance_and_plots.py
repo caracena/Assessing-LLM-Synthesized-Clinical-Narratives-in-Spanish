@@ -36,65 +36,67 @@ plt.rcParams.update({
     "savefig.bbox": "tight",
 })
 
-# Canonical manuscript multi-seed benchmark scores (Seeds 42, 123, 2024, 777, 1337; Table 2 & Appendix B)
-# Evaluated with exact CRLF-preserving BRAT offsets, sliding-window full-document reconstruction,
-# fixed CARMEN-I split (400/50/50), and zero-leakage quarantined ACHS val/test split (1429/179/179).
+# Canonical manuscript 5-fold benchmark scores (Folds 0..4, v3_clean zero-leakage suite)
+# Evaluated with exact CRLF-preserving BRAT offsets, sliding-window full-document reconstruction (512/128),
+# word-level F1 (experiments/ner_eval_v2.py), and stratified 5-fold CV splits
+# (configs/splits/carmen_i__5fold.json and configs/splits/achs__5fold.json).
 PAPER_MULTISEED = {
     "RigoBERTa-Clinical": {
-        "achs": np.array([0.7840, 0.7783, 0.7841, 0.7875, 0.7643]),
-        "carmen_i": np.array([0.7617, 0.7591, 0.7442, 0.7638, 0.7481]),
+        "achs": np.array([0.8328, 0.8319, 0.8140, 0.8278, 0.7996]),
+        "carmen_i": np.array([0.7766, 0.7710, 0.7557, 0.7579, 0.7521]),
     },
     "Control (XLM-R Large)": {
-        "achs": np.array([0.7768, 0.7646, 0.7638, 0.7706, 0.7726]),
-        "carmen_i": np.array([0.7525, 0.7682, 0.7581, 0.7600, 0.7478]),
+        "achs": np.array([0.8227, 0.8180, 0.8094, 0.8288, 0.8063]),
+        "carmen_i": np.array([0.7736, 0.7611, 0.7612, 0.7456, 0.7550]),
     },
     "CLIN-X-ES": {
-        "achs": np.array([0.7721, 0.7708, 0.7742, 0.7733, 0.7730]),
-        "carmen_i": np.array([0.7798, 0.7729, 0.7717, 0.7723, 0.7738]),
+        "achs": np.array([0.8158, 0.8260, 0.8164, 0.8198, 0.7975]),
+        "carmen_i": np.array([0.7757, 0.7745, 0.7555, 0.7476, 0.7597]),
     },
     "CoWeSe Baseline": {
-        "achs": np.array([0.7802, 0.7833, 0.7886, 0.7859, 0.7800]),
-        "carmen_i": np.array([0.7769, 0.7684, 0.7680, 0.7677, 0.7629]),
+        "achs": np.array([0.8309, 0.8206, 0.8192, 0.8326, 0.8121]),
+        "carmen_i": np.array([0.7827, 0.7705, 0.7706, 0.7487, 0.7646]),
     },
     "Real Seeds Control": {
-        "achs": np.array([0.7708, 0.7908, 0.7871, 0.7945, 0.7843]),
-        "carmen_i": np.array([0.7575, 0.7599, 0.7630, 0.7752, 0.7840]),
+        "achs": np.array([0.8272, 0.8159, 0.8227, 0.8275, 0.8052]),
+        "carmen_i": np.array([0.7837, 0.7689, 0.7609, 0.7547, 0.7645]),
     },
     "8B (N=1)": {
-        "achs": np.array([0.7818, 0.7697, 0.7816, 0.7830, 0.7809]),
-        "carmen_i": np.array([0.7722, 0.7764, 0.7714, 0.7704, 0.7668]),
+        "achs": np.array([0.8257, 0.8152, 0.8144, 0.8319, 0.7990]),
+        "carmen_i": np.array([0.7846, 0.7762, 0.7643, 0.7439, 0.7691]),
     },
     "8B (N=5)": {
-        "achs": np.array([0.7792, 0.7806, 0.7807, 0.7965, 0.7832]),
-        "carmen_i": np.array([0.7702, 0.7790, 0.7644, 0.7769, 0.7642]),
+        "achs": np.array([0.8334, 0.8258, 0.8190, 0.8305, 0.8027]),
+        "carmen_i": np.array([0.7919, 0.7737, 0.7685, 0.7539, 0.7676]),
     },
     "Flagship 8B (N=10)": {
-        "achs": np.array([0.7713, 0.7815, 0.7892, 0.7859, 0.7838]),
-        "carmen_i": np.array([0.7757, 0.7691, 0.7836, 0.7838, 0.7782]),
+        "achs": np.array([0.8362, 0.8248, 0.8242, 0.8288, 0.8137]),
+        "carmen_i": np.array([0.7900, 0.7768, 0.7711, 0.7586, 0.7637]),
     },
     "27B (N=1)": {
-        "achs": np.array([0.7857, 0.7809, 0.7841, 0.7845, 0.7961]),
-        "carmen_i": np.array([0.7611, 0.7617, 0.7750, 0.7813, 0.7816]),
+        "achs": np.array([0.8223, 0.8095, 0.8126, 0.8230, 0.8155]),
+        "carmen_i": np.array([0.7860, 0.7690, 0.7576, 0.7533, 0.7699]),
     },
     "27B (N=5)": {
-        "achs": np.array([0.7833, 0.7809, 0.7781, 0.7808, 0.7829]),
-        "carmen_i": np.array([0.7822, 0.7797, 0.7720, 0.7775, 0.7700]),
+        "achs": np.array([0.8406, 0.8226, 0.8111, 0.8299, 0.8079]),
+        "carmen_i": np.array([0.7897, 0.7773, 0.7665, 0.7578, 0.7722]),
     },
     "Pure-Synth 27B": {
-        "achs": np.array([0.7689, 0.7759, 0.7856, 0.7902, 0.7875]),
-        "carmen_i": np.array([0.7767, 0.7724, 0.7768, 0.7794, 0.7747]),
+        "achs": np.array([0.8359, 0.8289, 0.8343, 0.8200, 0.8066]),
+        "carmen_i": np.array([0.7887, 0.7752, 0.7623, 0.7461, 0.7677]),
     },
     "Flagship 27B (N=10)": {
-        "achs": np.array([0.7815, 0.7826, 0.7849, 0.7826, 0.7928]),
-        "carmen_i": np.array([0.7835, 0.7719, 0.7837, 0.7899, 0.7754]),
+        "achs": np.array([0.8303, 0.8344, 0.8192, 0.8241, 0.8103]),
+        "carmen_i": np.array([0.7907, 0.7803, 0.7731, 0.7500, 0.7744]),
     },
 }
 
 PAPER_SAMPLE_EFFICIENCY = {
     "frac_pct": [10, 25, 50, 100],
-    "ctrl": [0.6411, 0.6869, 0.7339, 0.7768],
-    "rigo": [0.6801, 0.7050, 0.7497, 0.7840],
-    "flagship": [0.6552, 0.7173, 0.7679, 0.7815],
+    "ctrl": [0.6712, 0.7364, 0.7839, 0.8170],
+    "rigo": [0.6990, 0.7676, 0.7932, 0.8212],
+    "real_seeds": [0.6979, 0.7584, 0.7986, 0.8197],
+    "flagship": [0.6904, 0.7634, 0.8040, 0.8237],
 }
 
 
@@ -119,10 +121,12 @@ MODEL_ALIASES = {
 
 
 def load_multiseed_from_csv(csv_path: str, target_model: str = None):
-    """Load evaluated Step 4 CSV metrics, overriding multi-seed arrays when complete 5-seed ACHS+CARMEN-I data exists."""
+    """Load evaluated Step 4 CSV metrics, preferring 5-fold ner_eval_v2.py units when present."""
     df = pd.read_csv(csv_path)
     data = {k: {ds: v.copy() for ds, v in d.items()} for k, d in PAPER_MULTISEED.items()}
-    target_seeds = [42, 123, 2024, 777, 1337]
+    use_folds = "fold" in df.columns and set(pd.to_numeric(df["fold"], errors="coerce").dropna().astype(int).unique()) >= {0, 1, 2, 3, 4}
+    unit_col = "fold" if use_folds else "seed"
+    target_units = [0, 1, 2, 3, 4] if use_folds else [42, 123, 2024, 777, 1337]
 
     if "train_fraction" in df.columns:
         frac = pd.to_numeric(df["train_fraction"], errors="coerce").fillna(1.0)
@@ -136,11 +140,13 @@ def load_multiseed_from_csv(csv_path: str, target_model: str = None):
         mapped = MODEL_ALIASES.get(raw_label, raw_label)
         entry = {}
         for ds in ("achs", "carmen_i"):
-            ds_rows = sub[(sub["dataset"] == ds) & (sub["seed"].isin(target_seeds))].copy()
-            if len(ds_rows) == len(target_seeds):
-                ds_rows["_order"] = ds_rows["seed"].map({s: i for i, s in enumerate(target_seeds)})
+            ds_rows = sub[(sub["dataset"] == ds) & (sub[unit_col].isin(target_units))].copy()
+            if len(ds_rows) >= len(target_units):
+                ds_rows = ds_rows.drop_duplicates(subset=[unit_col], keep="last")
+                ds_rows["_order"] = ds_rows[unit_col].map({s: i for i, s in enumerate(target_units)})
                 ds_rows = ds_rows.sort_values("_order")
-                entry[ds] = ds_rows["f1"].astype(float).values
+                if len(ds_rows) == len(target_units):
+                    entry[ds] = ds_rows["f1"].astype(float).values
         if "achs" in entry and "carmen_i" in entry:
             data[mapped] = entry
             complete_models[raw_label] = (mapped, entry)
@@ -220,8 +226,8 @@ def main():
             print(f"[INFO] Using CSV target model '{selected_target}' for paired multi-seed significance & figures.")
         else:
             print(
-                "[INFO] Step 4 CSV lacks complete 5-seed (42, 123, 2024, 777, 1337) ACHS+CARMEN-I records for target comparison; "
-                "using manuscript multi-seed tables for paired t-tests alongside the evaluated Step 4 CSV summary below."
+                "[INFO] Step 4 CSV lacks complete 5-fold (0..4) ACHS+CARMEN-I records for target comparison; "
+                "using canonical v3_clean 5-fold tables for paired t-tests alongside the evaluated Step 4 CSV summary below."
             )
     else:
         data_multiseed = PAPER_MULTISEED
@@ -243,16 +249,16 @@ def main():
         "achs": "ACHS (Occupational Emergency)",
     }
 
-    n_seeds = len(flagship_27b["carmen_i"])
-    df_t = n_seeds - 1
+    n_units = len(flagship_27b["carmen_i"])
+    df_t = n_units - 1
     print("=" * 75)
-    print(f"STATISTICAL SIGNIFICANCE ANALYSIS ({n_seeds} SEEDS: 42, 123, 2024, 777, 1337; df={df_t})")
+    print(f"STATISTICAL SIGNIFICANCE ANALYSIS ({n_units} STRATIFIED FOLDS: v3_clean; df={df_t})")
     print("=" * 75)
 
     # Collect the 6 planned primary contrasts for Holm-Bonferroni check (Table 10)
     planned_contrasts = []
     report_lines = [
-        f"STATISTICAL SIGNIFICANCE REPORT (TWO-TAILED PAIRED T-TEST, n={n_seeds}, df={df_t}; target={flagship_label})",
+        f"STATISTICAL SIGNIFICANCE REPORT (TWO-TAILED PAIRED T-TEST, n={n_units} FOLDS, df={df_t}; target={flagship_label})",
         "============================================================================",
         "",
     ]
@@ -367,7 +373,7 @@ def main():
         ax.scatter(x, peaks, color="darkred", marker="D", s=30, zorder=5, label="Peak $F_1$")
 
         ymin = min(min(means) - 0.035, 0.72)
-        ymax = max(max(peaks) + 0.018, 0.812)
+        ymax = max(max(peaks) + 0.018, 0.855)
         for bar, mean_val in zip(bars, means):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
@@ -435,7 +441,7 @@ def main():
     ax.set_xticks(frac_pct)
     ax.set_xticklabels(["10%\n(142 docs)", "25%\n(357 docs)", "50%\n(714 docs)", "100%\n(1,429 docs)"])
     ax.set_xlim(4, 106)
-    ax.set_ylim(0.60, 0.815)
+    ax.set_ylim(0.62, 0.855)
     ax.grid(True, linestyle="--", alpha=0.5)
     ax.legend(frameon=True, framealpha=0.95, loc="lower right")
 

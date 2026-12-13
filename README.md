@@ -350,6 +350,25 @@ After NFKD normalized deduplication (`825` `<15`-word entries and `2,646` cross-
 | `spaccc` | `1,000` | `0` | `438` | `562` | `0` | `310` | `310` |
 | **Total Clean Clinical** | **`33,796`** | **`825`** | **`2,646`** | **`4,645`** | **`25,680`** | **`202,683`** *(`N=5`: 106,670; `N=1`: 21,845)* | **`203,306`** *(`N=5`: 105,257; `N=1`: 21,523)* |
 
+> **Note (`27B`/`8B` Clean Pools)**: After decontamination, `corpus_gigante/maestro_qwen3.8_27b__v3clean.csv` (`202,683` docs), `corpus_gigante/maestro_27b_n5__v3clean.csv` (`106,670` docs), `corpus_gigante/maestro_27b_n1__v3clean.csv` (`21,845` docs), `corpus_gigante/maestro_real_seeds__v3clean.csv` (`25,680` docs), and `runs/v3_clean/cowese_prepared__v3clean.csv` (`251,510` docs) are verified leak-free. Combine each clean clinical/synthetic CSV with clean `CoWeSe` right below before Step 3 pretraining:
+
+```bash
+# 3. Assemble final zero-leakage CPT training corpora for Step 3
+python scripts/mix_corpus.py \
+  --synthetic corpus_gigante/maestro_qwen3.8_27b__v3clean.csv \
+  --external runs/v3_clean/cowese_prepared__v3clean.csv \
+  --output runs/v3_clean/train_27b_n10_cowese.csv \
+  --seed 42
+
+python scripts/mix_corpus.py \
+  --synthetic corpus_gigante/maestro_real_seeds__v3clean.csv \
+  --external runs/v3_clean/cowese_prepared__v3clean.csv \
+  --output runs/v3_clean/train_real_seeds_cowese.csv \
+  --seed 42
+```
+
+*(Optionally run `scripts/mix_corpus.py` similarly for `maestro_qwen3.8_27b_n5__v3clean.csv`, `maestro_qwen3.8_27b_n1__v3clean.csv`, and the `qwen3_8b` clean pools.)*
+
 Scrubbed `CoWeSe` retains `251,510` documents (`7` leaked documents and `31` normalized duplicates removed), with **`TOTAL_LEAKS = 0`** verified across all four clean master corpora and all nine benchmarks.
 
 ---
@@ -527,10 +546,25 @@ python scripts/run_jev_eval.py \
   --input-file results/geval_sample_data_5200.json \
   --max-workers 16
 
-# 3. Cross-check with authentic reference notes + second judge (Mistral-Small-24B)
-python experiments/jev_reference_and_second_judge.py \
-  --real-seeds-csv corpus_gigante/maestro_real_seeds__v3clean.csv \
-  --jev-csv results/cheap/judges/jev_scores.csv
+# 3. Sample authentic reference notes + run Jev-1.13, Mistral-Small-24B & paired statistics
+python experiments/jev_reference_and_second_judge.py sample-real \
+  --seeds-json corpus/por_source/*_normalizado.json \
+  --per-source 10 \
+  --merge-with results/geval_sample_data_5200.json \
+  --out results/v3/judges/samples_with_real.json
+
+python experiments/jev_reference_and_second_judge.py jev \
+  --samples results/v3/judges/samples_with_real.json \
+  --out results/v3/judges/jev_scores.csv
+
+python experiments/jev_reference_and_second_judge.py judge2 \
+  --samples results/v3/judges/samples_with_real.json \
+  --model mistralai/mistral-small-24b-instruct-2501 \
+  --out results/v3/judges/judge2_mistral24b_scores.csv
+
+python experiments/jev_reference_and_second_judge.py analyze \
+  --scores results/v3/judges/jev_scores.csv results/v3/judges/judge2_mistral24b_scores.csv \
+  --out-dir results/v3/judges
 ```
 
 Additional synthetic-vs-seed and cross-pool 3-gram novelty / proper-name carryover checks are run via:

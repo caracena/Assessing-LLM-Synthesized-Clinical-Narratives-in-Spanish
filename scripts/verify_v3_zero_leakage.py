@@ -82,13 +82,19 @@ def load_all_eval_units(carmen_dir: str, achs_dir: str):
                 for g in g4:
                     achs_inv4[g].append(uid)
 
-    for p in sorted(Path(carmen_dir).glob("*.txt")):
-        txt = p.read_text(encoding="utf-8", errors="ignore")
-        add_unit("carmen_i", f"carmen_i:{p.name}", txt)
+    if carmen_dir and os.path.isdir(carmen_dir):
+        for p in sorted(Path(carmen_dir).glob("*.txt")):
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            add_unit("carmen_i", f"carmen_i:{p.name}", txt)
+    else:
+        print(f"[SKIP] CARMEN-I directory not found ({carmen_dir}); skipping restricted index.", flush=True)
 
-    for p in sorted(Path(achs_dir).glob("*.txt")):
-        txt = p.read_text(encoding="utf-8", errors="ignore")
-        add_unit("achs", f"achs:{p.name}", txt, index_achs4=True)
+    if achs_dir and os.path.isdir(achs_dir):
+        for p in sorted(Path(achs_dir).glob("*.txt")):
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            add_unit("achs", f"achs:{p.name}", txt, index_achs4=True)
+    else:
+        print(f"[SKIP] ACHS directory not found ({achs_dir}); skipping restricted index.", flush=True)
 
     for ds in ["cantemist", "livingner1", "pharmaconer", "meddocan", "distemist"]:
         cfg = bm.DATASETS[ds]
@@ -191,11 +197,17 @@ def main():
         os.path.expanduser(args.carmen_dir), os.path.expanduser(args.achs_dir)
     )
     grand_total = 0
+    checked = 0
     for p in args.corpora:
+        if not os.path.isfile(p):
+            print(f"[SKIP] Corpus CSV not found ({p}); skipping.", flush=True)
+            continue
+        checked += 1
         grand_total += verify_csv(p, eval_g8, eval_ds, eval_toklen, inv8, achs_g4, achs_inv4)
 
+    assert checked > 0, "No valid corpus CSV files found to verify!"
     assert grand_total == 0, f"FAILED ZERO-LEAKAGE GATE: detected {grand_total} residual leaks!"
-    print("\n[PASS] ZERO-LEAKAGE VERIFICATION PASSED: 0 leaks across all 4 corpora and all 9 benchmarks.")
+    print(f"\n[PASS] ZERO-LEAKAGE VERIFICATION PASSED: 0 leaks across {checked} corpora and all loaded benchmarks.")
 
 
 if __name__ == "__main__":

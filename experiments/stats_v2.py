@@ -103,7 +103,9 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
 
     # ---- per-model summary -------------------------------------------------
-    summ = (df.groupby(["dataset", "train_fraction", "model"])["f1"]
+    keep_models = {args.target, *args.baselines}
+    df_summ = df[df["model"].isin(keep_models)]
+    summ = (df_summ.groupby(["dataset", "train_fraction", "model"])["f1"]
               .agg(["mean", "std", "count"]).reset_index())
     summ["model_name"] = summ["model"].map(name)
     summ.to_csv(os.path.join(args.out_dir, "summary_by_model.csv"), index=False)
