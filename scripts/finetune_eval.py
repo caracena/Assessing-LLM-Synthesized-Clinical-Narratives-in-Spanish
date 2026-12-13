@@ -1,4 +1,10 @@
-"""Fine-tune and evaluate NER encoders on local BRAT standoff datasets (CARMEN-I and ACHS).
+"""[DEPRECATED] Legacy BRAT NER evaluator retained only for historical comparison.
+
+Superseded by ``experiments/ner_eval_v2.py`` (word-level span evaluation across
+tokenizers + stratified 5-fold CV support via ``carmen_i__5fold.json`` / ``achs__5fold.json``).
+
+Original description:
+Fine-tune and evaluate NER encoders on local BRAT standoff datasets (CARMEN-I and ACHS).
 
 Loads BRAT documents preserving exact character offsets (newline=""), applies
 sliding-window tokenization with non-overlapping document-level evaluation

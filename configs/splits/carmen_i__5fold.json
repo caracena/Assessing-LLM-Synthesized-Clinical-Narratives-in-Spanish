@@ -1,6 +1,6 @@
 {
   "meta": {
-    "brat_dir": "/nfs_ssd/caracena/bruno/datasets/carmen/CARMEN-I/ann/masked/ner",
+    "brat_dir": "~/datasets/carmen/CARMEN-I/ann/masked/ner",
     "seed": 42,
     "group_regex": "CARMEN-I_(.+)_[0-9]+\\.txt$",
     "n_docs": 500,

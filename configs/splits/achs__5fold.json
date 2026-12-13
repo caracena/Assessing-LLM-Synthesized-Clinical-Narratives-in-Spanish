@@ -1,6 +1,6 @@
 {
   "meta": {
-    "brat_dir": "/nfs_ssd/caracena/bruno/datasets/achs/masked_achs-privacy_corpus",
+    "brat_dir": "~/datasets/achs/masked_achs-privacy_corpus",
     "seed": 42,
     "group_regex": "^([0-9])_",
     "n_docs": 1787,

@@ -15,7 +15,53 @@ This repository contains the code and configurations required to reproduce the p
 
 ## Pre-trained Models Status
 
-> **Note:** Continually pre-trained encoder checkpoints (`xlm-roberta-large` trained on `Qwen-3-8B` and `Qwen-3.8-27B` synthetic corpora, density ablations, and control models) are pending public release on Hugging Face upon manuscript publication (and available upon reasonable request during peer review). All code and configurations needed to replicate the full training and evaluation pipeline from scratch are provided below.
+> **Note:** Continually pre-trained encoder checkpoints (`xlm-roberta-large` trained on `Qwen-3-8B` and `Qwen-3.8-27B` synthetic corpora, density ablations, and control models under the verified zero-leakage `v3_clean` protocol) are pending public release on Hugging Face upon manuscript publication (and available upon reasonable request during peer review). All code and configurations needed to replicate the full training and evaluation pipeline from scratch are provided below.
+
+---
+
+## Verified Zero-Leakage (`v3_clean`) Results Summary
+
+All nine continually pre-trained encoders (`FacebookAI/xlm-roberta-large` base) were trained on strictly decontaminated corpora (`TOTAL_LEAKS = 0` enforced by `scripts/verify_v3_zero_leakage.py` across all 9 benchmarks) with optimizer-step compute matching between `Flagship-27B-v3` (`454,193` docs, `3.0` epochs = `66,378` steps) and `Real-Seeds-v3-Matched` (`277,190` docs, `4.454` epochs).
+
+### 1. Target Clinical NER (5-Fold Word-Level CV, `experiments/ner_eval_v2.py`)
+
+| Model | Test Leakage | CARMEN-I (Mean +/- SD) | Delta `Flagship-27B-v3` (`p_holm_boot`) | ACHS (Mean +/- SD) | Delta `Flagship-27B-v3` (`p_holm_boot`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`Flagship-27B-v3`** | `0.0%` | **0.7737 +/- 0.0150** | — | 0.8237 +/- 0.0095 | — |
+| `27B-N5-v3` | `0.0%` | 0.7727 +/- 0.0119 | +0.100 pts (`1.0000`) | 0.8224 +/- 0.0135 | +0.124 pts (`1.0000`) |
+| **`Flagship-8B-v3`** | `0.0%` | 0.7720 +/- 0.0122 | +0.166 pts (`1.0000`) | **0.8255 +/- 0.0082** | -0.188 pts (`1.0000`) |
+| `8B-N5-v3` | `0.0%` | 0.7711 +/- 0.0137 | +0.258 pts (`1.0000`) | 0.8223 +/- 0.0122 | +0.138 pts (`1.0000`) |
+| `Pure-Synth-27B-v3` | `0.0%` | 0.7680 +/- 0.0158 | +0.570 pts (`0.0612`) | 0.8251 +/- 0.0121 | -0.148 pts (`1.0000`) |
+| `8B-N1-v3` | `0.0%` | 0.7676 +/- 0.0153 | +0.608 pts (`p_holm_ttest = 0.0310`) | 0.8172 +/- 0.0126 | +0.642 pts (`0.2256`) |
+| `CoWeSe-Baseline-v3` | `0.0%` | 0.7674 +/- 0.0124 | +0.628 pts (`0.0780`) | 0.8231 +/- 0.0086 | +0.058 pts (`1.0000`) |
+| `27B-N1-v3` | `0.0%` | 0.7672 +/- 0.0127 | +0.654 pts (`0.0576`) | 0.8166 +/- 0.0059 | +0.708 pts (`0.2080`) |
+| `Real-Seeds-v3-Matched` | `0.0%` | 0.7665 +/- 0.0109 | **+0.716 pts (`0.0228`)** | 0.8197 +/- 0.0094 | +0.396 pts (`1.0000`) |
+| `RigoBERTa-Clinical` | External | 0.7627 +/- 0.0106 | **+1.104 pts (`0.0000`)** | 0.8212 +/- 0.0142 | +0.244 pts (`1.0000`) |
+| `CLIN-X-ES` | External | 0.7626 +/- 0.0122 | **+1.110 pts (`0.0000`)** | 0.8151 +/- 0.0106 | +0.856 pts (`0.1064`) |
+| `XLM-R-Large` | Base | 0.7593 +/- 0.0102 | **+1.440 pts (`0.0000`)** | 0.8170 +/- 0.0093 | +0.662 pts (`0.2256`) |
+
+### 2. ACHS Low-Resource Sample Efficiency (5-Fold CV)
+
+| Model | `10%` (`0.10`) | `25%` (`0.25`) | `50%` (`0.50`) | `100%` (`1.00`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **`Flagship-27B-v3`** | 0.6904 +/- 0.0452 | 0.7634 +/- 0.0253 | **0.8040 +/- 0.0076** | **0.8237 +/- 0.0095** |
+| `Real-Seeds-v3-Matched` | 0.6979 +/- 0.0324 | 0.7584 +/- 0.0255 | 0.7986 +/- 0.0156 | 0.8197 +/- 0.0094 |
+| `RigoBERTa-Clinical` | **0.6990 +/- 0.0359** | **0.7676 +/- 0.0192** | 0.7932 +/- 0.0122 | 0.8212 +/- 0.0142 |
+| `XLM-R-Large` | 0.6712 +/- 0.0297 | 0.7364 +/- 0.0331 | 0.7839 +/- 0.0186 | 0.8170 +/- 0.0093 |
+
+Paired `Flagship-27B-v3` vs `XLM-R-Large`: `+2.70` pts at `25%` (`p = 0.0025`) and `+2.01` pts at `50%` (`p = 0.0339`).
+
+### 3. Seven Public Benchmarks (3-Seed Mean: `42, 123, 2024`)
+
+| Model | Leakage | 5-NER Mean | CANTEMIST | DisTEMIST | LivingNER1 | MEDDOCAN | PharmaCoNER | CARES-A (Macro) | CARES-C (Macro) | 7-Task Mean |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Flagship-27B-v3`** | `0.0%` | **0.8930** | 0.8617 | **0.7566** | 0.9599 | **0.9754** | 0.9113 | 0.9587 | 0.4735 | 0.8424 |
+| `CLIN-X-ES` | SciELO/MeSpEn | 0.8922 | 0.8613 | 0.7473 | **0.9617** | 0.9750 | **0.9156** | **0.9627** | **0.4884** | **0.8446** |
+| `RigoBERTa-Clinical` | ClinText-SP | 0.8914 | 0.8637 | 0.7457 | 0.9603 | 0.9752 | 0.9119 | 0.9615 | 0.3199 | 0.8197 |
+| `Real-Seeds-v3-Matched` | `0.0%` | 0.8905 | **0.8645** | 0.7420 | 0.9603 | 0.9750 | 0.9107 | 0.9349 | 0.2295 | 0.8024 |
+| `XLM-R-Large` | Base | 0.8842 | 0.8548 | 0.7269 | 0.9574 | 0.9743 | 0.9077 | 0.5149 | 0.0321 | 0.7097 |
+
+> **Notes**: `CARES-A` and `CARES-C` are evaluated under the uniform 3-epoch `benchmark_cls.py` protocol reporting **Macro-F1** (not Micro-F1 as in `arXiv:2503.18594`), where `Flagship-27B-v3` exhibits zero seed collapses (`SD = 0.0578` vs `0.2552` for `RigoBERTa-Clinical` and `0.2265` for `Real-Seeds-v3-Matched`). `CLIN-X-ES` (SciELO/MeSpEn) and `RigoBERTa-Clinical` (`ClinText-SP`) had source-corpus exposure on public benchmarks, whereas all `v3_clean` encoders have strictly `0.0%` test leakage.
 
 ---
 
@@ -62,9 +108,9 @@ Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish/
     ├── verify_v3_zero_leakage.py          # Step 2.5: Mandatory assert TOTAL_LEAKS == 0 verifier
     ├── pretraining_mlm.py                 # Step 3: Continual Pre-Training (MLM)
     ├── benchmark.py                       # Step 4: Public Hugging Face NER benchmarks
-    ├── benchmark_cls.py                   # Step 4: Clinical sequence classification (CARES-A/C)
-    ├── finetune_eval.py                   # Step 4: Local BRAT NER benchmarks (legacy)
-    ├── eval_suite.sh                      # Step 4: Full 9-benchmark evaluation wrapper
+    ├── benchmark_cls.py                   # Step 4: Clinical sequence classification (CARES-A/C, Macro-F1)
+    ├── finetune_eval.py                   # [DEPRECATED] Legacy local BRAT runner (use experiments/ner_eval_v2.py)
+    ├── eval_suite.sh                      # Step 4: Full 9-benchmark v3 evaluation wrapper
     ├── analyze_privacy_memorization.py    # Step 5: Verbatim k-gram overlap & LCS audit (Figs. 7-8)
     ├── audit_pii_leakage.py               # Step 5: PII/PHI pattern leakage audit (Table 6)
     ├── analyze_corpus_diversity.py        # Step 5: Lexical richness & terminology audit (Fig. 4)
@@ -126,8 +172,8 @@ Three restricted institutional corpora are registered in `configs/dataset_regist
 | Registry Key | Pipeline Role | Source / Citation | Local Path | Volume, Split & Anti-Leakage Quarantine |
 | :--- | :--- | :--- | :--- | :--- |
 | **`achs_pseudo`** | **Generation seeds** (Steps 1–2 only) | Aracena et al. (*ClinicalNLP@NAACL 2024*) | `~/datasets/ACHS_pseudo` | `2,869` de-identified plain-text reports (`1,486` `admission_*` + `1,383` `medical_*`). Filtered to `2,847` train-only seeds via `configs/seeds/achs_pseudo__train_only.json` (`2,841` active normalized seeds after removing `6` empty/ultra-short files), yielding `28,376` (`27B`, `28,374` deduplicated) and `26,716` (`8B`, `26,714` deduplicated) synthetic notes at `N=10`, plus `2,816` authentic seeds (`>= 15` words) in the Appendix B control. All `740` cross-corpus `ACHS_pseudo`–BRAT matches are catalogued in `configs/seeds/achs_pseudo_to_masked_mapping.json`. |
-| **`achs`** | **Downstream NER benchmark** (Step 4 only) | Dunstan et al. (*BMC Med. Inform. Decis. Mak. 2024*) | `~/datasets/achs/masked_achs-privacy_corpus` | **`1,787` BRAT-annotated anamneses** (`.txt` + `.ann` across `Body_Part`, `Disease`, `Medication`, `First_Name`), evaluated strictly in Step 4 (`finetune_eval.py --dataset achs`) using the quarantined 80/10/10 split `configs/splits/achs__seed42.json` (**`1,429` train / `179` val / `179` test**). To guarantee `0%` leakage from generation seeds, all `742` BRAT notes overlapping `ACHS_pseudo` are restricted to `train`, and `val`/`test` are drawn exclusively from the `1,045` non-overlapping records. |
-| **`carmen_i`** | **Unseen external NER benchmark** (Step 4 only) | Lima-López et al. (2025), via [PhysioNet](https://physionet.org/) | `~/datasets/carmen/CARMEN-I/ann/masked/ner` | **`500` BRAT-annotated hospital EHR records** evaluated under the fixed 80/10/10 split `configs/splits/carmen_i__seed42.json` (**`400` train / `50` val / `50` test** across 6 entity types; pass `--data-dir` to `finetune_eval.py` if unpacked inside a versioned PhysioNet directory). Completely excluded from seed generation and continual pre-training (`0` seeds). |
+| **`achs`** | **Downstream NER benchmark** (Step 4 only) | Dunstan et al. (*BMC Med. Inform. Decis. Mak. 2024*) | `~/datasets/achs/masked_achs-privacy_corpus` | **`1,787` BRAT-annotated anamneses** (`.txt` + `.ann` across `Body_Part`, `Disease`, `Medication`, `First_Name`), evaluated strictly in Step 4 via `experiments/ner_eval_v2.py` using the stratified 5-fold split `configs/splits/achs__5fold.json` (plus fixed quarantine split `configs/splits/achs__seed42.json`). Strict `v3` decontamination scrubs `100%` of ACHS records from pretraining, guaranteeing `0.0%` test leakage across all folds. |
+| **`carmen_i`** | **Unseen external NER benchmark** (Step 4 only) | Lima-López et al. (2025), via [PhysioNet](https://physionet.org/) | `~/datasets/carmen/CARMEN-I/ann/masked/ner` | **`500` BRAT-annotated hospital EHR records** evaluated in Step 4 via `experiments/ner_eval_v2.py` using the stratified 5-fold split `configs/splits/carmen_i__5fold.json` (plus `configs/splits/carmen_i__seed42.json`). Completely excluded from seed generation and continual pre-training (`0.0%` overlap). |
 
 When `~/datasets/ACHS_pseudo` is available locally, materialize the quarantined train-only generation seeds (`2,847` files) before running `normalize_corpora.py`:
 
@@ -324,8 +370,8 @@ Continually pre-train `FacebookAI/xlm-roberta-large` for 3.0 full epochs (or `4.
 
 ```bash
 python scripts/pretraining_mlm.py \
-  --corpus corpus_gigante/corpus_train_27b_n10_cowese.csv \
-  --output_dir runs/clinical-synth-27b-n10 \
+  --corpus runs/v3_clean/train_27b_n10_cowese.csv \
+  --output_dir runs/v3_clean/flagship-27b-n10 \
   --model_base FacebookAI/xlm-roberta-large \
   --epochs 3.0 \
   --batch_size 32 \
@@ -340,7 +386,7 @@ python scripts/pretraining_mlm.py \
   --seed 42
 ```
 
-For multi-GPU DDP training, launch `scripts/pretraining_mlm.py` with `torchrun --nproc_per_node=N`.
+For the compute-matched `Real Seeds` control (`runs/v3_clean/train_real_seeds_cowese.csv`), pass `--epochs 4.454` to match the `66,378` optimizer steps of `Flagship-27B-v3`. For multi-GPU DDP training, launch `scripts/pretraining_mlm.py` with `torchrun --nproc_per_node=N`.
 
 ---
 
@@ -349,7 +395,7 @@ For multi-GPU DDP training, launch `scripts/pretraining_mlm.py` with `torchrun -
 Run all 9 downstream benchmarks with a single command (automatically skipping `ACHS` / `CARMEN-I` if not locally present):
 
 ```bash
-bash scripts/eval_suite.sh runs/clinical-synth-27b-n10/final results/results_master_benchmark.csv
+bash scripts/eval_suite.sh runs/v3_clean/flagship-27b-n10/final results/v3
 ```
 
 Or run each block individually:
@@ -383,7 +429,7 @@ python experiments/stats_v2.py \
   --out-dir results/v3/stats
 ```
 
-> *(Legacy fixed-split multi-seed runner `scripts/finetune_eval.py` is retained for single-seed ablations and 10%/25%/50%/100% learning-curve baselines.)*
+> *(Legacy fixed-split runner `scripts/finetune_eval.py` is deprecated; use `experiments/ner_eval_v2.py` for all BRAT evaluations.)*
 
 ### 4.2 Public Biomedical NER Shared Tasks & Pretraining Exposure Notes
 
@@ -403,28 +449,36 @@ python scripts/benchmark.py \
   --results-csv results/results_master_benchmark.csv
 ```
 
-### 4.3 Clinical Sequence Classification (`CARES-A`, `CARES-C`)
+### 4.3 Clinical Sequence Classification (`CARES-A`, `CARES-C`, Macro-F1)
+
+Evaluated uniformly across all encoders at 3 epochs using **Macro-F1**:
 
 ```bash
 python scripts/benchmark_cls.py \
-  --models runs/clinical-synth-27b-n10/final FacebookAI/xlm-roberta-large IIC/RigoBERTa-Clinical \
+  --models runs/v3_clean/flagship-27b-n10/final FacebookAI/xlm-roberta-large IIC/RigoBERTa-Clinical llange/xlm-roberta-large-spanish-clinical \
   --datasets caresA caresC \
   --num-train-epochs 3 \
-  --seeds 42 \
-  --results-csv results/results_master_benchmark.csv
+  --seeds 42 123 2024 \
+  --results-csv results/v3/public_benchmarks.csv
 ```
 
-### 4.4 Low-Resource Sample Efficiency (`10%`, `25%`, `50%`, `100%`)
+### 4.4 Low-Resource Sample Efficiency (`10%`, `25%`, `50%`, `100%`, 5-Fold ACHS)
 
 ```bash
 for FRAC in 0.10 0.25 0.50 1.00; do
-  python scripts/finetune_eval.py \
-    --base-model runs/clinical-synth-27b-n10/final \
-    --dataset achs \
-    --epochs 15 \
-    --subsample-train-fraction ${FRAC} \
-    --seed 42 \
-    --results-csv results/results_sample_efficiency.csv
+  for FOLD in 0 1 2 3 4; do
+    python experiments/ner_eval_v2.py \
+      --base-model runs/v3_clean/flagship-27b-n10/final \
+      --brat-dir ~/datasets/achs/masked_achs-privacy_corpus \
+      --dataset-name achs \
+      --fold-file configs/splits/achs__5fold.json \
+      --fold "${FOLD}" \
+      --train-fraction "${FRAC}" \
+      --seed 42 --epochs 15 --batch-size 16 --learning-rate 2e-5 \
+      --weight-decay 0.01 --warmup-ratio 0.1 --max-length 512 --stride 128 \
+      --results-csv results/v3/sample_eff_v3.csv \
+      --perdoc-dir results/v3/perdoc_seff
+  done
 done
 ```
 
@@ -487,16 +541,22 @@ python experiments/audit_synthetic_overlap_v2.py
 
 ### 5.4 Statistical Significance & Main Figures
 
-Compute two-tailed paired *t*-tests, Cohen's $d_z$, pooled Cohen's $d$, and Holm-Bonferroni corrections (Table 10 & Appendix B), and generate `figures/fig1_density_scaling.{pdf,png}`, `figures/fig2_head_to_head_baselines.{pdf,png}`, `figures/fig6_sample_efficiency_curve.{pdf,png}`, and `figures/significance_report.txt`:
+Compute Holm-Bonferroni paired *t*-tests and paired document-level bootstrap confidence intervals from `experiments/ner_eval_v2.py` outputs (`stats_v2.py` primary):
 
 ```bash
-# Using Step 4 output CSV (pass --target-model and optional --sample-efficiency-csv to evaluate your own model):
+python experiments/stats_v2.py \
+  --results-csv results/v3/ner_carmen_achs_5fold.csv \
+  --target runs/v3_clean/flagship-27b-n10/final \
+  --baselines runs/v3_clean/real-seeds-matched/final IIC/RigoBERTa-Clinical llange/xlm-roberta-large-spanish-clinical FacebookAI/xlm-roberta-large \
+  --out-dir results/v3/stats_final
+```
+
+Legacy manuscript figure scripts (`fig1_density_scaling.{pdf,png}`, `fig2_head_to_head_baselines.{pdf,png}`, `fig6_sample_efficiency_curve.{pdf,png}`):
+
+```bash
 python scripts/analyze_significance_and_plots.py \
   --results-csv results/results_master_benchmark.csv \
-  --target-model runs/clinical-synth-27b-n10/final
-
-# Or reproduce directly from manuscript multi-seed tables:
-python scripts/analyze_significance_and_plots.py --use-paper-results
+  --target-model runs/v3_clean/flagship-27b-n10/final
 ```
 
 ---

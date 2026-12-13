@@ -506,13 +506,13 @@ def process_cowese(idx: EvalIndices, in_csv: Path, out_csv: Path) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--carmen-dir", default="/nfs_ssd/caracena/bruno/datasets/carmen/CARMEN-I/ann/masked/ner")
-    ap.add_argument("--achs-dir", default="/nfs_ssd/caracena/bruno/datasets/achs/masked_achs-privacy_corpus")
-    ap.add_argument("--cowese-csv", default="/nfs_ssd/caracena/data/cowese/cowese_prepared.csv")
+    ap.add_argument("--carmen-dir", default="~/datasets/carmen/CARMEN-I/ann/masked/ner")
+    ap.add_argument("--achs-dir", default="~/datasets/achs/masked_achs-privacy_corpus")
+    ap.add_argument("--cowese-csv", default="data/cowese/cowese_prepared.csv")
     ap.add_argument("--report-out", default="results/v3_audit/decontam_v3_report.json")
     args = ap.parse_args()
 
-    idx = EvalIndices(args.carmen_dir, args.achs_dir)
+    idx = EvalIndices(os.path.expanduser(args.carmen_dir), os.path.expanduser(args.achs_dir))
 
     excl_hashes, real_report = process_real_seeds(
         idx, Path("corpus/por_source"), Path("corpus_gigante/maestro_real_seeds__v3clean.csv")

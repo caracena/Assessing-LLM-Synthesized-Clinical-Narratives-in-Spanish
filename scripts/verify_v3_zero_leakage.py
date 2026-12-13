@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import re
 import sys
 import unicodedata
@@ -172,8 +173,8 @@ def verify_csv(path: str, eval_g8, eval_ds, eval_toklen, inv8, achs_g4, achs_inv
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--carmen-dir", default="/nfs_ssd/caracena/bruno/datasets/carmen/CARMEN-I/ann/masked/ner")
-    ap.add_argument("--achs-dir", default="/nfs_ssd/caracena/bruno/datasets/achs/masked_achs-privacy_corpus")
+    ap.add_argument("--carmen-dir", default="~/datasets/carmen/CARMEN-I/ann/masked/ner")
+    ap.add_argument("--achs-dir", default="~/datasets/achs/masked_achs-privacy_corpus")
     ap.add_argument(
         "--corpora",
         nargs="+",
@@ -186,7 +187,9 @@ def main():
     )
     args = ap.parse_args()
 
-    eval_g8, eval_ds, eval_toklen, inv8, achs_g4, achs_inv4 = load_all_eval_units(args.carmen_dir, args.achs_dir)
+    eval_g8, eval_ds, eval_toklen, inv8, achs_g4, achs_inv4 = load_all_eval_units(
+        os.path.expanduser(args.carmen_dir), os.path.expanduser(args.achs_dir)
+    )
     grand_total = 0
     for p in args.corpora:
         grand_total += verify_csv(p, eval_g8, eval_ds, eval_toklen, inv8, achs_g4, achs_inv4)
