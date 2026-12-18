@@ -127,7 +127,7 @@ Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish/
 Python 3.10+ and CUDA-capable GPUs (BF16 recommended, e.g., NVIDIA A100/H100) are recommended for synthetic generation, continual pre-training, and downstream fine-tuning.
 
 ```bash
-git clone https://github.com/caracena/Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish.git
+git clone https://github.com/giftofchalance/Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish.git
 cd Assessing-LLM-Synthesized-Clinical-Narratives-in-Spanish
 
 python -m venv .venv
