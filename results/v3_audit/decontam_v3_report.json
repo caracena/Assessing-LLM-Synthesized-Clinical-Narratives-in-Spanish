@@ -1,0 +1,477 @@
+{
+  "excluded_seed_hashes_count": 7097,
+  "real_seeds": {
+    "sources": {
+      "achs_pseudo": {
+        "raw": 2841,
+        "kept_clean": 2099,
+        "short_lt15w": 25,
+        "excl_achs": 717,
+        "excl_total": 717
+      },
+      "adolescere": {
+        "raw": 49,
+        "kept_clean": 49
+      },
+      "atadolcc": {
+        "raw": 48,
+        "kept_clean": 48
+      },
+      "cantemist": {
+        "raw": 1298,
+        "kept_clean": 915,
+        "excl_livingner1": 33,
+        "excl_total": 383,
+        "excl_cantemist": 350
+      },
+      "cardioccc": {
+        "raw": 508,
+        "excl_livingner1": 24,
+        "excl_total": 65,
+        "kept_clean": 443,
+        "excl_cantemist": 41
+      },
+      "cares": {
+        "raw": 3219,
+        "kept_clean": 2034,
+        "excl_caresA": 1183,
+        "excl_total": 1183,
+        "norm_dup_cross_corpus": 2
+      },
+      "chilean_waiting_list": {
+        "raw": 8991,
+        "kept_clean": 8176,
+        "short_lt15w": 800,
+        "norm_dup_cross_corpus": 15
+      },
+      "e3c": {
+        "raw": 504,
+        "kept_clean": 501,
+        "excl_cantemist": 3,
+        "excl_total": 3
+      },
+      "jart": {
+        "raw": 519,
+        "kept_clean": 487,
+        "excl_cantemist": 25,
+        "excl_total": 32,
+        "excl_livingner1": 7
+      },
+      "livingner": {
+        "raw": 13443,
+        "kept_clean": 10503,
+        "excl_pharmaconer": 239,
+        "excl_total": 1555,
+        "norm_dup_cross_corpus": 1385,
+        "excl_meddocan": 209,
+        "excl_cantemist": 478,
+        "excl_distemist": 91,
+        "excl_livingner1": 538
+      },
+      "meddoplace": {
+        "raw": 1000,
+        "norm_dup_cross_corpus": 806,
+        "kept_clean": 58,
+        "excl_cantemist": 22,
+        "excl_total": 136,
+        "excl_livingner1": 91,
+        "excl_meddocan": 7,
+        "excl_pharmaconer": 14,
+        "excl_distemist": 2
+      },
+      "reccmi": {
+        "raw": 376,
+        "kept_clean": 367,
+        "excl_cantemist": 9,
+        "excl_total": 9
+      },
+      "spaccc": {
+        "raw": 1000,
+        "norm_dup_cross_corpus": 438,
+        "excl_pharmaconer": 214,
+        "excl_total": 562,
+        "excl_meddocan": 189,
+        "excl_distemist": 86,
+        "excl_livingner1": 72,
+        "excl_cantemist": 1
+      }
+    },
+    "totals": {
+      "raw": 33796,
+      "kept_clean": 25680,
+      "short_lt15w": 825,
+      "excl_achs": 717,
+      "excl_total": 4645,
+      "excl_livingner1": 765,
+      "excl_cantemist": 929,
+      "excl_caresA": 1183,
+      "norm_dup_cross_corpus": 2646,
+      "excl_pharmaconer": 467,
+      "excl_meddocan": 405,
+      "excl_distemist": 179
+    }
+  },
+  "synth_27b": {
+    "sources": {
+      "achs_pseudo": {
+        "seeds_total": 2841,
+        "gen_raw": 28376,
+        "kept_n5": 7744,
+        "kept_n1": 1553,
+        "kept_n10": 15452,
+        "dropped_seed_docs": 717,
+        "dropped_gen_by_seed": 7170,
+        "dropped_rag_docs": 562,
+        "dropped_gen_by_rag": 5600,
+        "dropped_short_gen": 154
+      },
+      "adolescere": {
+        "seeds_total": 49,
+        "gen_raw": 490,
+        "kept_n5": 245,
+        "kept_n1": 49,
+        "kept_n10": 485,
+        "dropped_out_cantemist": 5,
+        "dropped_out_leak": 5
+      },
+      "atadolcc": {
+        "seeds_total": 48,
+        "gen_raw": 480,
+        "kept_n5": 240,
+        "kept_n1": 48,
+        "kept_n10": 478,
+        "dropped_out_cantemist": 2,
+        "dropped_out_leak": 2
+      },
+      "cantemist": {
+        "seeds_total": 1298,
+        "gen_raw": 12980,
+        "kept_n5": 1580,
+        "kept_n1": 316,
+        "kept_n10": 3074,
+        "dropped_seed_docs": 383,
+        "dropped_gen_by_seed": 3830,
+        "dropped_rag_docs": 599,
+        "dropped_gen_by_rag": 5990,
+        "dropped_out_cantemist": 86,
+        "dropped_out_leak": 86
+      },
+      "cardioccc": {
+        "seeds_total": 508,
+        "gen_raw": 4976,
+        "dropped_rag_docs": 142,
+        "dropped_gen_by_rag": 1394,
+        "kept_n5": 1488,
+        "kept_n1": 300,
+        "kept_n10": 2896,
+        "dropped_out_cantemist": 41,
+        "dropped_out_leak": 41,
+        "dropped_seed_docs": 65,
+        "dropped_gen_by_seed": 645
+      },
+      "cares": {
+        "seeds_total": 3219,
+        "gen_raw": 29823,
+        "dropped_rag_docs": 1437,
+        "dropped_gen_by_rag": 13539,
+        "kept_n5": 2910,
+        "kept_n1": 596,
+        "kept_n10": 5512,
+        "dropped_seed_docs": 1183,
+        "dropped_gen_by_seed": 10770,
+        "dropped_out_cantemist": 2,
+        "dropped_out_leak": 2
+      },
+      "chilean_waiting_list": {
+        "seeds_total": 8991,
+        "gen_raw": 88669,
+        "kept_n5": 41888,
+        "kept_n1": 8865,
+        "kept_n10": 74248,
+        "dropped_short_gen": 14421
+      },
+      "e3c": {
+        "seeds_total": 504,
+        "gen_raw": 5040,
+        "kept_n5": 2470,
+        "kept_n1": 494,
+        "kept_n10": 4922,
+        "dropped_seed_docs": 3,
+        "dropped_gen_by_seed": 30,
+        "dropped_out_cantemist": 18,
+        "dropped_out_leak": 18,
+        "dropped_rag_docs": 7,
+        "dropped_gen_by_rag": 70
+      },
+      "jart": {
+        "seeds_total": 519,
+        "gen_raw": 5190,
+        "dropped_rag_docs": 79,
+        "dropped_gen_by_rag": 790,
+        "kept_n5": 2040,
+        "kept_n1": 408,
+        "kept_n10": 4025,
+        "dropped_seed_docs": 32,
+        "dropped_gen_by_seed": 320,
+        "dropped_out_cantemist": 55,
+        "dropped_out_leak": 55
+      },
+      "livingner": {
+        "seeds_total": 13443,
+        "gen_raw": 134326,
+        "kept_n5": 41475,
+        "kept_n1": 8298,
+        "kept_n10": 82453,
+        "dropped_rag_docs": 3590,
+        "dropped_gen_by_rag": 35875,
+        "dropped_seed_docs": 1555,
+        "dropped_gen_by_seed": 15548,
+        "dropped_out_cantemist": 448,
+        "dropped_out_leak": 450,
+        "dropped_out_pharmaconer": 2
+      },
+      "meddoplace": {
+        "seeds_total": 1000,
+        "gen_raw": 10000,
+        "dropped_seed_docs": 136,
+        "dropped_gen_by_seed": 1360,
+        "kept_n5": 2785,
+        "kept_n1": 557,
+        "kept_n10": 5537,
+        "dropped_rag_docs": 307,
+        "dropped_gen_by_rag": 3070,
+        "dropped_out_cantemist": 33,
+        "dropped_out_leak": 33
+      },
+      "reccmi": {
+        "seeds_total": 376,
+        "gen_raw": 3758,
+        "kept_n5": 1650,
+        "kept_n1": 330,
+        "kept_n10": 3291,
+        "dropped_rag_docs": 37,
+        "dropped_gen_by_rag": 369,
+        "dropped_seed_docs": 9,
+        "dropped_gen_by_seed": 90,
+        "dropped_out_cantemist": 8,
+        "dropped_out_leak": 8
+      },
+      "spaccc": {
+        "seeds_total": 1000,
+        "gen_raw": 10000,
+        "dropped_seed_docs": 562,
+        "dropped_gen_by_seed": 5620,
+        "dropped_rag_docs": 407,
+        "dropped_gen_by_rag": 4070,
+        "kept_n5": 155,
+        "kept_n1": 31,
+        "kept_n10": 310
+      }
+    },
+    "totals": {
+      "seeds_total": 33796,
+      "gen_raw": 334108,
+      "kept_n5": 106670,
+      "kept_n1": 21845,
+      "kept_n10": 202683,
+      "dropped_seed_docs": 4645,
+      "dropped_gen_by_seed": 45383,
+      "dropped_rag_docs": 7167,
+      "dropped_gen_by_rag": 70767,
+      "dropped_short_gen": 14575,
+      "dropped_out_cantemist": 698,
+      "dropped_out_leak": 700,
+      "dropped_out_pharmaconer": 2
+    },
+    "counts": {
+      "n10": 202683,
+      "n5": 106670,
+      "n1": 21845
+    }
+  },
+  "synth_8b": {
+    "sources": {
+      "achs_pseudo": {
+        "seeds_total": 2841,
+        "gen_raw": 26716,
+        "kept_n5": 7517,
+        "kept_n1": 1540,
+        "kept_n10": 13961,
+        "dropped_seed_docs": 717,
+        "dropped_gen_by_seed": 7038,
+        "dropped_rag_docs": 562,
+        "dropped_gen_by_rag": 5555,
+        "dropped_short_gen": 162
+      },
+      "adolescere": {
+        "seeds_total": 49,
+        "gen_raw": 490,
+        "kept_n5": 245,
+        "kept_n1": 49,
+        "kept_n10": 490
+      },
+      "atadolcc": {
+        "seeds_total": 48,
+        "gen_raw": 480,
+        "kept_n5": 240,
+        "kept_n1": 48,
+        "kept_n10": 480
+      },
+      "cantemist": {
+        "seeds_total": 1298,
+        "gen_raw": 12823,
+        "dropped_rag_docs": 599,
+        "dropped_gen_by_rag": 5907,
+        "dropped_seed_docs": 383,
+        "dropped_gen_by_seed": 3785,
+        "kept_n5": 1573,
+        "kept_n1": 316,
+        "kept_n10": 3128,
+        "dropped_out_cantemist": 3,
+        "dropped_out_leak": 3
+      },
+      "cardioccc": {
+        "seeds_total": 508,
+        "gen_raw": 4682,
+        "dropped_rag_docs": 142,
+        "dropped_gen_by_rag": 1293,
+        "kept_n5": 1460,
+        "kept_n1": 297,
+        "kept_n10": 2789,
+        "dropped_seed_docs": 65,
+        "dropped_gen_by_seed": 588,
+        "dropped_out_cantemist": 12,
+        "dropped_out_leak": 12
+      },
+      "cares": {
+        "seeds_total": 3219,
+        "gen_raw": 18817,
+        "dropped_rag_docs": 1437,
+        "dropped_gen_by_rag": 8936,
+        "dropped_seed_docs": 1183,
+        "dropped_gen_by_seed": 6169,
+        "kept_n5": 2213,
+        "kept_n1": 506,
+        "kept_n10": 3712
+      },
+      "chilean_waiting_list": {
+        "seeds_total": 8991,
+        "gen_raw": 79429,
+        "kept_n5": 41676,
+        "kept_n1": 8665,
+        "kept_n10": 79289,
+        "dropped_short_gen": 136,
+        "dropped_out_cantemist": 1,
+        "dropped_out_leak": 1,
+        "dropped_norm_dup": 3
+      },
+      "e3c": {
+        "seeds_total": 504,
+        "gen_raw": 5001,
+        "kept_n5": 2465,
+        "kept_n1": 494,
+        "kept_n10": 4901,
+        "dropped_seed_docs": 3,
+        "dropped_gen_by_seed": 30,
+        "dropped_rag_docs": 7,
+        "dropped_gen_by_rag": 70
+      },
+      "jart": {
+        "seeds_total": 519,
+        "gen_raw": 5178,
+        "kept_n5": 2038,
+        "kept_n1": 408,
+        "kept_n10": 4048,
+        "dropped_rag_docs": 79,
+        "dropped_gen_by_rag": 790,
+        "dropped_out_cantemist": 20,
+        "dropped_out_leak": 20,
+        "dropped_seed_docs": 32,
+        "dropped_gen_by_seed": 320
+      },
+      "livingner": {
+        "seeds_total": 13443,
+        "gen_raw": 131918,
+        "dropped_seed_docs": 1555,
+        "dropped_gen_by_seed": 15255,
+        "kept_n5": 41253,
+        "kept_n1": 8284,
+        "kept_n10": 81407,
+        "dropped_rag_docs": 3590,
+        "dropped_gen_by_rag": 35205,
+        "dropped_out_cantemist": 51,
+        "dropped_out_leak": 51
+      },
+      "meddoplace": {
+        "seeds_total": 1000,
+        "gen_raw": 9906,
+        "kept_n5": 2779,
+        "kept_n1": 556,
+        "kept_n10": 5521,
+        "dropped_seed_docs": 136,
+        "dropped_gen_by_seed": 1346,
+        "dropped_rag_docs": 307,
+        "dropped_gen_by_rag": 3038,
+        "dropped_out_cantemist": 1,
+        "dropped_out_leak": 1
+      },
+      "reccmi": {
+        "seeds_total": 376,
+        "gen_raw": 3722,
+        "kept_n5": 1643,
+        "kept_n1": 329,
+        "kept_n10": 3270,
+        "dropped_rag_docs": 37,
+        "dropped_gen_by_rag": 360,
+        "dropped_out_cantemist": 2,
+        "dropped_out_leak": 2,
+        "dropped_seed_docs": 9,
+        "dropped_gen_by_seed": 90
+      },
+      "spaccc": {
+        "seeds_total": 1000,
+        "gen_raw": 9888,
+        "dropped_seed_docs": 562,
+        "dropped_gen_by_seed": 5539,
+        "dropped_rag_docs": 407,
+        "dropped_gen_by_rag": 4039,
+        "kept_n5": 155,
+        "kept_n1": 31,
+        "kept_n10": 310
+      }
+    },
+    "totals": {
+      "seeds_total": 33796,
+      "gen_raw": 309050,
+      "kept_n5": 105257,
+      "kept_n1": 21523,
+      "kept_n10": 203306,
+      "dropped_seed_docs": 4645,
+      "dropped_gen_by_seed": 40160,
+      "dropped_rag_docs": 7167,
+      "dropped_gen_by_rag": 65193,
+      "dropped_short_gen": 298,
+      "dropped_out_cantemist": 90,
+      "dropped_out_leak": 90,
+      "dropped_norm_dup": 3
+    },
+    "counts": {
+      "n10": 203306,
+      "n5": 105257,
+      "n1": 21523
+    }
+  },
+  "cowese": {
+    "total": 251548,
+    "kept": 251510,
+    "dropped": {
+      "norm_dup": 31,
+      "distemist": 1,
+      "total_leak": 7,
+      "pharmaconer": 2,
+      "cantemist": 2,
+      "carmen_i": 1,
+      "livingner1": 1
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "total_sampled": 100,
+  "selection_rule": "Random sample (seed=42) of 100 ACHS 27B synthetic notes with LCS >= 10 tokens against their parent seed (out of 12,249 matching pairs among 28,376 pairs).",
+  "breakdown": {
+    "diat_administrative_boilerplate": 90,
+    "clinical_intake_section_headers": 10,
+    "patient_specific_narrative_leaks": 0,
+    "real_proper_name_replications": 0
+  },
+  "unique_matched_spans_observed": [
+    "1 antecedentes médicos 2 fármacos 3 alergias medicamentosa 4 iqx ocupación",
+    "1 antecedentes médicos no 2 quirúrgicos no 3 fármacos no 4 alergias medicamentosas no ocupación",
+    "a la empresa fecha y hora en que aviso a su empresa sobre el accidente",
+    "al momento del accidente estaba en su lugar de trabajo",
+    "antecedente de sensibilización previa laboral o no laboral a diferentes agentes no existencia de otros compañeros de trabajo con el mismo cuadro si",
+    "antecedentes medicos niega antecedentes quirurgicos niega medicamentos niega alergias niega ocupacion",
+    "antecedentes médicos niega alergias niega tratamientos niega quirúrgicos niega evento ocurre hoy",
+    "aviso a la empresa el nombre y cargo de la persona es",
+    "aviso a la empresa fecha y hora en que aviso a su empresa sobre el accidente",
+    "el accidente ocurrio con caida no tiene testigos de su accidente",
+    "empresa fecha y hora en que aviso a su empresa sobre el accidente",
+    "fecha y hora en que aviso a su empresa sobre el accidente",
+    "formulario de notificacion provisoria inmediata por accidente laboral fatal del",
+    "golpe tiene testigos de su accidente aviso a la empresa fecha y hora en que aviso a su empresa sobre el accidente",
+    "niega actividad fisica sedentario traumaticos niega ea el dia de hoy",
+    "no cuento con dau de urgencia un direccion servicio de salud posteriormente",
+    "no tiene testigos de su accidente aviso a la empresa el nombre y cargo de la persona es",
+    "no tiene testigos de su accidente aviso a la empresa fecha y hora en que aviso a su empresa sobre el accidente",
+    "paciente acude al servicio debido a que el dia de hoy",
+    "paciente refiere que en el dia de hoy a las",
+    "resumen de derivacion tmt eeii paciente femenino quien acude por presentar dolor",
+    "tiene testigos de su accidente aviso a la empresa fecha y hora en que aviso a su empresa sobre el accidente"
+  ]
+}

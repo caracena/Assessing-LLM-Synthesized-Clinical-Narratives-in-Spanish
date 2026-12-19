@@ -9,7 +9,7 @@ This repository contains the code and configurations required to reproduce the p
 4. Downstream multi-seed fine-tuning and evaluation across 9 Spanish biomedical and clinical benchmarks (`ACHS`, `CARMEN-I`, `CANTEMIST`, `DisTEMIST`, `PharmaCoNER`, `MedDoCan`, `LivingNER1`, `CARES-A`, `CARES-C`) plus low-resource sample efficiency (`10%`, `25%`, `50%`, `100%`).
 5. Empirical privacy and PII leakage audits, lexical diversity and specialized clinical terminology metrics, intra-seed medical concept expansion, statistical hypothesis testing, and blinded clinical quality assessment with `TypeSafe Jev-1.13`.
 
-> Output directories (`results/` and `figures/`) are not pre-populated in this repository; they are generated locally when running the pipeline.
+> Large output directories (`results/` CSVs and `figures/`) are not pre-populated in this repository; they are generated locally when running the pipeline. Lightweight `results/v3_audit/*.json` files (zero-leakage decontamination report, compute matching, H100 GPU-hour accounting, and 100-span ACHS audit) are included directly for inspection.
 
 ---
 
@@ -21,47 +21,51 @@ This repository contains the code and configurations required to reproduce the p
 
 ## Verified Zero-Leakage (`v3_clean`) Results Summary
 
-All nine continually pre-trained encoders (`FacebookAI/xlm-roberta-large` base) were trained on strictly decontaminated corpora (`TOTAL_LEAKS = 0` enforced by `scripts/verify_v3_zero_leakage.py` across all 9 benchmarks) with optimizer-step compute matching between `Flagship-27B-v3` (`454,193` docs, `3.0` epochs = `66,378` steps) and `Real-Seeds-v3-Matched` (`277,190` docs, `4.454` epochs).
+All nine continually pre-trained encoders (`FacebookAI/xlm-roberta-large` base) were trained on strictly decontaminated corpora (`TOTAL_LEAKS = 0` enforced by `scripts/verify_v3_zero_leakage.py` across all 9 benchmarks) with optimizer-step compute matching between `Flagship-27B-v3` (`454,193` docs, `44.6%` synthetic clinical, `3.0` epochs = `66,378` scheduled steps) and `Real-Seeds-v3-Matched` (`277,190` docs, `9.3%` authentic clinical, `4.454` epochs). Both primary models were replicated across **two independent pre-training seeds (`42, 123`)** and **three fine-tuning seeds per fold (`42, 123, 2024`; 30 runs/model on target NER)**, and `CARES-A`/`C` were re-evaluated with stabilized 10-epoch hyperparameters (`lr=2e-5`, `warmup=100`, `batch=16`, `0` collapsed seeds). Complete audit JSONs are included under `results/v3_audit/`.
 
 ### 1. Target Clinical NER (5-Fold Word-Level CV, `experiments/ner_eval_v2.py`)
 
-| Model | Test Leakage | CARMEN-I (Mean +/- SD) | Delta `Flagship-27B-v3` (`p_holm_boot`) | ACHS (Mean +/- SD) | Delta `Flagship-27B-v3` (`p_holm_boot`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`Flagship-27B-v3`** | `0.0%` | **0.7737 +/- 0.0150** | — | 0.8237 +/- 0.0095 | — |
-| `27B-N5-v3` | `0.0%` | 0.7727 +/- 0.0119 | +0.100 pts (`1.0000`) | 0.8224 +/- 0.0135 | +0.124 pts (`1.0000`) |
-| **`Flagship-8B-v3`** | `0.0%` | 0.7720 +/- 0.0122 | +0.166 pts (`1.0000`) | **0.8255 +/- 0.0082** | -0.188 pts (`1.0000`) |
-| `8B-N5-v3` | `0.0%` | 0.7711 +/- 0.0137 | +0.258 pts (`1.0000`) | 0.8223 +/- 0.0122 | +0.138 pts (`1.0000`) |
-| `Pure-Synth-27B-v3` | `0.0%` | 0.7680 +/- 0.0158 | +0.570 pts (`0.0612`) | 0.8251 +/- 0.0121 | -0.148 pts (`1.0000`) |
-| `8B-N1-v3` | `0.0%` | 0.7676 +/- 0.0153 | +0.608 pts (`p_holm_ttest = 0.0310`) | 0.8172 +/- 0.0126 | +0.642 pts (`0.2256`) |
-| `CoWeSe-Baseline-v3` | `0.0%` | 0.7674 +/- 0.0124 | +0.628 pts (`0.0780`) | 0.8231 +/- 0.0086 | +0.058 pts (`1.0000`) |
-| `27B-N1-v3` | `0.0%` | 0.7672 +/- 0.0127 | +0.654 pts (`0.0576`) | 0.8166 +/- 0.0059 | +0.708 pts (`0.2080`) |
-| `Real-Seeds-v3-Matched` | `0.0%` | 0.7665 +/- 0.0109 | **+0.716 pts (`0.0228`)** | 0.8197 +/- 0.0094 | +0.396 pts (`1.0000`) |
-| `RigoBERTa-Clinical` | External | 0.7627 +/- 0.0106 | **+1.104 pts (`0.0000`)** | 0.8212 +/- 0.0142 | +0.244 pts (`1.0000`) |
-| `CLIN-X-ES` | External | 0.7626 +/- 0.0122 | **+1.110 pts (`0.0000`)** | 0.8151 +/- 0.0106 | +0.856 pts (`0.1064`) |
-| `XLM-R-Large` | Base | 0.7593 +/- 0.0102 | **+1.440 pts (`0.0000`)** | 0.8170 +/- 0.0093 | +0.662 pts (`0.2256`) |
+Primary statistical test: two-tailed fold-level paired *t*-tests (`df=4`) with Holm-Bonferroni correction across `M=12` contrasts (6 comparators x 2 datasets).
 
-### 2. ACHS Low-Resource Sample Efficiency (5-Fold CV)
+| Model | PT Seeds (Runs) | Test Leakage | CARMEN-I (Mean +/- SD) | Delta `27B` (`p_holm_12`) | ACHS (Mean +/- SD) | Delta `27B` (`p_holm_12`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Flagship-27B-v3` (Pooled)** | `2` (`30`) | `0.0%` | **0.7717 +/- 0.0142** | — | **0.8244 +/- 0.0109** | — |
+| *— `s42` / `s123`* | `1/1` (`15/15`) | `0.0%` | *0.7746 / 0.7688* | — | *0.8260 / 0.8227* | — |
+| **`Real-Seeds-v3-Matched` (Pooled)** | `2` (`30`) | `0.0%` | **0.7691 +/- 0.0117** | +0.27 pts (`0.8205`, `p=0.2051`) | **0.8231 +/- 0.0089** | +0.13 pts (`1.0000`) |
+| *— `s42` / `s123`* | `1/1` (`15/15`) | `0.0%` | *0.7679 / 0.7702* | — | *0.8241 / 0.8222* | — |
+| `Pure-Synth-27B-v3` | `1` (`15`) | `0.0%` | 0.7674 +/- 0.0136 | +0.43 pts (**`0.0039`**) | 0.8240 +/- 0.0088 | +0.03 pts (`1.0000`) |
+| `CoWeSe-Baseline-v3` | `1` (`15`) | `0.0%` | 0.7674 +/- 0.0113 | +0.44 pts (`0.4475`) | 0.8231 +/- 0.0084 | +0.13 pts (`1.0000`) |
+| `RigoBERTa-Clinical` | `—` (`15`) | External | 0.7636 +/- 0.0117 | +0.81 pts (`0.1315`, `p=0.0164`) | 0.8230 +/- 0.0099 | +0.14 pts (`0.4475`) |
+| `CLIN-X-ES` | `—` (`15`) | External | 0.7631 +/- 0.0104 | +0.86 pts (`0.1142`, `p=0.0114`) | 0.8172 +/- 0.0089 | +0.72 pts (`0.1142`) |
+| `XLM-R-Large` | `—` (`15`) | Base | 0.7548 +/- 0.0102 | +1.69 pts (**`0.0140`**) | 0.8169 +/- 0.0086 | +0.75 pts (`0.4475`) |
+| `27B-N5-v3` (`s42` FT) | `1` (`5`) | `0.0%` | 0.7727 +/- 0.0119 | — | 0.8224 +/- 0.0135 | — |
+| `Flagship-8B-v3` (`s42` FT) | `1` (`5`) | `0.0%` | 0.7720 +/- 0.0122 | — | 0.8255 +/- 0.0082 | — |
+| `8B-N5-v3` (`s42` FT) | `1` (`5`) | `0.0%` | 0.7711 +/- 0.0137 | — | 0.8223 +/- 0.0122 | — |
+| `8B-N1-v3` (`s42` FT) | `1` (`5`) | `0.0%` | 0.7676 +/- 0.0153 | — | 0.8172 +/- 0.0126 | — |
+| `27B-N1-v3` (`s42` FT) | `1` (`5`) | `0.0%` | 0.7672 +/- 0.0127 | — | 0.8166 +/- 0.0059 | — |
 
-| Model | `10%` (`0.10`) | `25%` (`0.25`) | `50%` (`0.50`) | `100%` (`1.00`) |
-| :--- | :---: | :---: | :---: | :---: |
-| **`Flagship-27B-v3`** | 0.6904 +/- 0.0452 | 0.7634 +/- 0.0253 | **0.8040 +/- 0.0076** | **0.8237 +/- 0.0095** |
-| `Real-Seeds-v3-Matched` | 0.6979 +/- 0.0324 | 0.7584 +/- 0.0255 | 0.7986 +/- 0.0156 | 0.8197 +/- 0.0094 |
-| `RigoBERTa-Clinical` | **0.6990 +/- 0.0359** | **0.7676 +/- 0.0192** | 0.7932 +/- 0.0122 | 0.8212 +/- 0.0142 |
-| `XLM-R-Large` | 0.6712 +/- 0.0297 | 0.7364 +/- 0.0331 | 0.7839 +/- 0.0186 | 0.8170 +/- 0.0093 |
+### 2. ACHS Low-Resource Sample Efficiency (5-Fold CV, `seed 42`)
 
-Paired `Flagship-27B-v3` vs `XLM-R-Large`: `+2.70` pts at `25%` (`p = 0.0025`) and `+2.01` pts at `50%` (`p = 0.0339`).
+| Model | `10%` (`0.10`) | `25%` (`0.25`) | `50%` (`0.50`) |
+| :--- | :---: | :---: | :---: |
+| **`Flagship-27B-v3`** | 0.6904 +/- 0.0452 | 0.7634 +/- 0.0253 | **0.8040 +/- 0.0076** |
+| `Real-Seeds-v3-Matched` | 0.6979 +/- 0.0324 | 0.7584 +/- 0.0255 | 0.7986 +/- 0.0156 |
+| `RigoBERTa-Clinical` | **0.6990 +/- 0.0359** | **0.7676 +/- 0.0192** | 0.7932 +/- 0.0122 |
+| `XLM-R-Large` | 0.6712 +/- 0.0297 | 0.7364 +/- 0.0331 | 0.7839 +/- 0.0186 |
 
-### 3. Seven Public Benchmarks (3-Seed Mean: `42, 123, 2024`)
+Uncorrected paired *t*-tests for `Flagship-27B-v3`: at `25%` vs `XLM-R-Large` `+2.70` pts (`p = 0.0025`); at `50%` vs `XLM-R-Large` `+2.01` pts (`p = 0.0339`), vs `RigoBERTa-Clinical` `+1.08` pts (`p = 0.1032`), and vs `Real-Seeds-v3-Matched` `+0.53` pts (`p = 0.3912`). `RigoBERTa-Clinical` leads at `10%` and `25%`.
+
+### 3. Seven Public Benchmarks (3-Seed Mean: `42, 123, 2024`, Stabilized 10-Epoch CARES)
 
 | Model | Leakage | 5-NER Mean | CANTEMIST | DisTEMIST | LivingNER1 | MEDDOCAN | PharmaCoNER | CARES-A (Macro) | CARES-C (Macro) | 7-Task Mean |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Flagship-27B-v3`** | `0.0%` | **0.8930** | 0.8617 | **0.7566** | 0.9599 | **0.9754** | 0.9113 | 0.9587 | 0.4735 | 0.8424 |
-| `CLIN-X-ES` | SciELO/MeSpEn | 0.8922 | 0.8613 | 0.7473 | **0.9617** | 0.9750 | **0.9156** | **0.9627** | **0.4884** | **0.8446** |
-| `RigoBERTa-Clinical` | ClinText-SP | 0.8914 | 0.8637 | 0.7457 | 0.9603 | 0.9752 | 0.9119 | 0.9615 | 0.3199 | 0.8197 |
-| `Real-Seeds-v3-Matched` | `0.0%` | 0.8905 | **0.8645** | 0.7420 | 0.9603 | 0.9750 | 0.9107 | 0.9349 | 0.2295 | 0.8024 |
-| `XLM-R-Large` | Base | 0.8842 | 0.8548 | 0.7269 | 0.9574 | 0.9743 | 0.9077 | 0.5149 | 0.0321 | 0.7097 |
+| `RigoBERTa-Clinical` | ClinText-SP | 0.8914 | 0.8637 | 0.7457 | 0.9603 | 0.9752 | 0.9119 | 0.9796 | **0.7720** | **0.8869** |
+| **`Flagship-27B-v3`** | `0.0%` | **0.8930** | 0.8617 | **0.7566** | 0.9599 | **0.9754** | 0.9113 | 0.9684 | 0.7585 | 0.8845 |
+| `Real-Seeds-v3-Matched` | `0.0%` | 0.8905 | **0.8645** | 0.7420 | 0.9603 | 0.9750 | 0.9107 | 0.9702 | 0.7575 | 0.8829 |
+| `CLIN-X-ES` | SciELO/MeSpEn | 0.8922 | 0.8613 | 0.7473 | **0.9617** | 0.9750 | **0.9156** | **0.9841** | 0.7099 | 0.8793 |
+| `XLM-R-Large` | Base | 0.8842 | 0.8548 | 0.7269 | 0.9574 | 0.9743 | 0.9077 | 0.9834 | 0.6683 | 0.8675 |
 
-> **Notes**: `CARES-A` and `CARES-C` are evaluated under the uniform 3-epoch `benchmark_cls.py` protocol reporting **Macro-F1** (not Micro-F1 as in `arXiv:2503.18594`), where `Flagship-27B-v3` exhibits zero seed collapses (`SD = 0.0578` vs `0.2552` for `RigoBERTa-Clinical` and `0.2265` for `Real-Seeds-v3-Matched`). `CLIN-X-ES` (SciELO/MeSpEn) and `RigoBERTa-Clinical` (`ClinText-SP`) had source-corpus exposure on public benchmarks, whereas all `v3_clean` encoders have strictly `0.0%` test leakage.
+> **Notes**: Re-running `CARES-A` and `CARES-C` with stabilized hyperparameters (`lr=2e-5`, `warmup=100`, `batch=16`, `10` epochs, `save_strategy=no`) eliminated all seed-collapse artifacts (`0/52` collapses). Independent `PT s123` CARES results: `Flagship-27B` `0.9758` / `0.7591`; `Real-Seeds` `0.9696` / `0.7632`. Across the 12 common sources in the dual-judge audit, `27B` outscored authentic notes in `12/12` sources with both judges (`Jev-1.13`: `3.87` vs `3.51`; `Mistral-Small-24B`: `4.01` vs `3.72`), indicating surface-fluency bias rather than clinical factuality superiority. Manual audit of 100 random ACHS `LCS >= 10` spans (`results/v3_audit/achs_100_spans_audit.json`) found `90` DIAT boilerplate, `10` clinical intake headers, and `0` patient-narrative replications. `CLIN-X-ES` (SciELO/MeSpEn) and `RigoBERTa-Clinical` (`ClinText-SP`) had source-corpus exposure on public benchmarks, whereas all `v3_clean` encoders have strictly `0.0%` test leakage.
 
 ---
 
@@ -470,15 +474,21 @@ python scripts/benchmark.py \
 
 ### 4.3 Clinical Sequence Classification (`CARES-A`, `CARES-C`, Macro-F1)
 
-Evaluated uniformly across all encoders at 3 epochs using **Macro-F1**:
+Evaluated uniformly across all encoders using stabilized 10-epoch hyperparameters reporting **Macro-F1** (eliminating the collapse artifacts of the 3-epoch `lr=5e-5` zero-warmup default):
 
 ```bash
 python scripts/benchmark_cls.py \
   --models runs/v3_clean/flagship-27b-n10/final FacebookAI/xlm-roberta-large IIC/RigoBERTa-Clinical llange/xlm-roberta-large-spanish-clinical \
   --datasets caresA caresC \
-  --num-train-epochs 3 \
+  --num-train-epochs 10 \
+  --per-device-train-batch-size 16 \
+  --per-device-eval-batch-size 16 \
+  --learning-rate 2e-5 \
+  --weight-decay 0.01 \
+  --warmup-steps 100 \
+  --save-strategy no \
   --seeds 42 123 2024 \
-  --results-csv results/v3/public_benchmarks.csv
+  --results-csv results/v3/cares_v3_fixed.csv
 ```
 
 ### 4.4 Low-Resource Sample Efficiency (`10%`, `25%`, `50%`, `100%`, 5-Fold ACHS)

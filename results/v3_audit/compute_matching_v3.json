@@ -1,0 +1,21 @@
+{
+  "target": {
+    "corpus": "runs/v3_clean/train_27b_n10_cowese.csv",
+    "docs": 454193,
+    "windows": 745275,
+    "train_windows": 708011,
+    "tokens": 221334996,
+    "steps_per_epoch": 22126
+  },
+  "control": {
+    "corpus": "runs/v3_clean/train_real_seeds_cowese.csv",
+    "docs": 277190,
+    "windows": 501964,
+    "train_windows": 476866,
+    "tokens": 161354145,
+    "steps_per_epoch": 14903
+  },
+  "target_total_steps": 66378.0,
+  "control_epochs_for_equal_steps": 4.454,
+  "control_tokens_seen_ratio": 1.082
+}

@@ -1,0 +1,461 @@
+{
+  "jobs": [
+    {
+      "job_id": "1097919",
+      "job_name": "pt3_27b10",
+      "elapsed": "14:17:56",
+      "gpu_hours": 14.2989,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_27b_n10_1097919.log",
+      "estimated_total_steps": 66376,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.7537991404533386,
+      "n_evals": 1,
+      "best_eval_loss": 0.7537991404533386,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 66500,
+        "epoch": 3.0,
+        "eval_loss": 0.7526
+      },
+      "min_saved_eval_500": {
+        "approx_step": 65000,
+        "epoch": 2.938,
+        "eval_loss": 0.7527
+      }
+    },
+    {
+      "job_id": "1097920",
+      "job_name": "pt3_real",
+      "elapsed": "12:00:35",
+      "gpu_hours": 12.0097,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_real_matched_1097920.log",
+      "estimated_total_steps": 66373,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.9040758013725281,
+      "n_evals": 1,
+      "best_eval_loss": 0.9040758013725281,
+      "best_eval_epoch": 4.454002549822183,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 4.454002549822183,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 64000,
+        "epoch": 4.294,
+        "eval_loss": 0.9006
+      },
+      "min_saved_eval_500": {
+        "approx_step": 64000,
+        "epoch": 4.294,
+        "eval_loss": 0.9006
+      }
+    },
+    {
+      "job_id": "1097921",
+      "job_name": "pt3_27bp",
+      "elapsed": "03:51:37",
+      "gpu_hours": 3.8603,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_27b_pure_1097921.log",
+      "estimated_total_steps": 24728,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.3620920479297638,
+      "n_evals": 1,
+      "best_eval_loss": 0.3620920479297638,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 25000,
+        "epoch": 3.0,
+        "eval_loss": 0.3604
+      },
+      "min_saved_eval_500": {
+        "approx_step": 23000,
+        "epoch": 2.79,
+        "eval_loss": 0.3611
+      }
+    },
+    {
+      "job_id": "1097922",
+      "job_name": "pt3_8b10",
+      "elapsed": "14:05:10",
+      "gpu_hours": 14.0861,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_8b_n10_1097922.log",
+      "estimated_total_steps": 65250,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.7566444873809814,
+      "n_evals": 1,
+      "best_eval_loss": 0.7566444873809814,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 65000,
+        "epoch": 2.988,
+        "eval_loss": 0.7553
+      },
+      "min_saved_eval_500": {
+        "approx_step": 65000,
+        "epoch": 2.988,
+        "eval_loss": 0.7553
+      }
+    },
+    {
+      "job_id": "1097923",
+      "job_name": "pt3_cws",
+      "elapsed": "07:30:03",
+      "gpu_hours": 7.5008,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_cowese_1097923.log",
+      "estimated_total_steps": 41647,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.9240050315856934,
+      "n_evals": 1,
+      "best_eval_loss": 0.9240050315856934,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 40000,
+        "epoch": 2.881,
+        "eval_loss": 0.9208
+      },
+      "min_saved_eval_500": {
+        "approx_step": 40000,
+        "epoch": 2.881,
+        "eval_loss": 0.9208
+      }
+    },
+    {
+      "job_id": "1097924",
+      "job_name": "pt3_27b5",
+      "elapsed": "10:41:05",
+      "gpu_hours": 10.6847,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_27b_n5_1097924.log",
+      "estimated_total_steps": 54524,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.8326607346534729,
+      "n_evals": 1,
+      "best_eval_loss": 0.8326607346534729,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 53500,
+        "epoch": 2.944,
+        "eval_loss": 0.8294
+      },
+      "min_saved_eval_500": {
+        "approx_step": 53500,
+        "epoch": 2.944,
+        "eval_loss": 0.8294
+      }
+    },
+    {
+      "job_id": "1097925",
+      "job_name": "pt3_27b1",
+      "elapsed": "08:11:15",
+      "gpu_hours": 8.1875,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_27b_n1_1097925.log",
+      "estimated_total_steps": 44267,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.9087975025177002,
+      "n_evals": 1,
+      "best_eval_loss": 0.9087975025177002,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 43000,
+        "epoch": 2.914,
+        "eval_loss": 0.9053
+      },
+      "min_saved_eval_500": {
+        "approx_step": 43000,
+        "epoch": 2.914,
+        "eval_loss": 0.9053
+      }
+    },
+    {
+      "job_id": "1103282",
+      "job_name": "pt3_8b5",
+      "elapsed": "08:16:56",
+      "gpu_hours": 8.2822,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_8b_n5_1103282.log",
+      "estimated_total_steps": 53803,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.8358208537101746,
+      "n_evals": 1,
+      "best_eval_loss": 0.8358208537101746,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 41000,
+        "epoch": 2.899,
+        "eval_loss": 0.8332
+      },
+      "min_saved_eval_500": {
+        "approx_step": 41000,
+        "epoch": 2.899,
+        "eval_loss": 0.8332
+      }
+    },
+    {
+      "job_id": "1103283",
+      "job_name": "pt3_8b1",
+      "elapsed": "07:07:32",
+      "gpu_hours": 7.1256,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "log": "/nfs_ssd/caracena/bruno/pt_v3_8b_n1_1103283.log",
+      "estimated_total_steps": 44124,
+      "final_global_step": null,
+      "best_ckpt_mentions": [],
+      "last_eval_loss": 0.9014257192611694,
+      "n_evals": 1,
+      "best_eval_loss": 0.9014257192611694,
+      "best_eval_epoch": 3.0,
+      "best_eval_step_approx": 500,
+      "last_eval_epoch": 3.0,
+      "last_is_best": true,
+      "min_train_eval": {
+        "approx_step": 32500,
+        "epoch": 3.0,
+        "eval_loss": 0.9037
+      },
+      "min_saved_eval_500": {
+        "approx_step": 32000,
+        "epoch": 2.991,
+        "eval_loss": 0.9052
+      }
+    }
+  ],
+  "total_v3_pretraining_gpu_hours": 86.036,
+  "downstream_eval_jobs": [
+    {
+      "job_id": "1103284",
+      "job_name": "v3_ner_c1",
+      "elapsed": "01:19:27",
+      "gpu_hours": 1.3242,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103285",
+      "job_name": "v3_ner_c2",
+      "elapsed": "01:20:13",
+      "gpu_hours": 1.3369,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103286",
+      "job_name": "v3_ner_ab",
+      "elapsed": "01:55:36",
+      "gpu_hours": 1.9267,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103381",
+      "job_name": "v3_ner_8b",
+      "elapsed": "01:31:58",
+      "gpu_hours": 1.5328,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103382",
+      "job_name": "v3_seff",
+      "elapsed": "03:00:12",
+      "gpu_hours": 3.0033,
+      "state": "TIMEOUT"
+    },
+    {
+      "job_id": "1103383",
+      "job_name": "v3_p27b42",
+      "elapsed": "02:36:37",
+      "gpu_hours": 2.6103,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103384",
+      "job_name": "v3_prl42",
+      "elapsed": "02:20:43",
+      "gpu_hours": 2.3453,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103385",
+      "job_name": "v3_p27bms",
+      "elapsed": "04:35:28",
+      "gpu_hours": 4.5911,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103386",
+      "job_name": "v3_prlms",
+      "elapsed": "04:37:56",
+      "gpu_hours": 4.6322,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103387",
+      "job_name": "v3_pctrlms",
+      "elapsed": "07:44:26",
+      "gpu_hours": 7.7406,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103388",
+      "job_name": "v3_prigoms",
+      "elapsed": "04:36:09",
+      "gpu_hours": 4.6025,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103389",
+      "job_name": "v3_pclinxms",
+      "elapsed": "04:35:16",
+      "gpu_hours": 4.5878,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103390",
+      "job_name": "v3_ppurcws",
+      "elapsed": "04:37:39",
+      "gpu_hours": 4.6275,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103391",
+      "job_name": "v3_p27babl",
+      "elapsed": "04:37:02",
+      "gpu_hours": 4.6172,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103392",
+      "job_name": "v3_p8b105",
+      "elapsed": "04:37:48",
+      "gpu_hours": 4.63,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103393",
+      "job_name": "v3_p8b1",
+      "elapsed": "02:19:12",
+      "gpu_hours": 2.32,
+      "state": "COMPLETED"
+    },
+    {
+      "job_id": "1103420",
+      "job_name": "v3_seff_r",
+      "elapsed": "00:41:15",
+      "gpu_hours": 0.6875,
+      "state": "COMPLETED"
+    }
+  ],
+  "total_v3_eval_gpu_hours": 57.116,
+  "total_v3_combined_gpu_hours": 143.152,
+  "verification_round_jobs": [
+    {
+      "job_id": "1133369",
+      "job_name": "v3_caresfix",
+      "elapsed": "02:47:44",
+      "gpu_hours": 2.7956,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "job_id": "1133370",
+      "job_name": "v3_nermsa",
+      "elapsed": "02:45:30",
+      "gpu_hours": 2.7583,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "job_id": "1133371",
+      "job_name": "v3_nermsb",
+      "elapsed": "02:45:24",
+      "gpu_hours": 2.7567,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "job_id": "1133372",
+      "job_name": "v3_nermsc",
+      "elapsed": "03:52:46",
+      "gpu_hours": 3.8794,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "job_id": "1133373",
+      "job_name": "pt3_27bs2",
+      "elapsed": "14:00:13",
+      "gpu_hours": 14.0036,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "min_saved_eval_500": {
+        "approx_step": 64500,
+        "epoch": 2.915,
+        "eval_loss": 0.7545
+      },
+      "final_eval_loss": 0.7586
+    },
+    {
+      "job_id": "1133374",
+      "job_name": "pt3_reals2",
+      "elapsed": "11:58:44",
+      "gpu_hours": 11.9789,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "min_saved_eval_500": {
+        "approx_step": 65000,
+        "epoch": 4.362,
+        "eval_loss": 0.8959
+      },
+      "final_eval_loss": 0.8993
+    },
+    {
+      "job_id": "1133375",
+      "job_name": "v3_evpts2",
+      "elapsed": "04:41:28",
+      "gpu_hours": 4.6911,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    }
+  ],
+  "total_verification_round_gpu_hours": 42.864,
+  "grand_total_v3_gpu_hours": 186.016
+}

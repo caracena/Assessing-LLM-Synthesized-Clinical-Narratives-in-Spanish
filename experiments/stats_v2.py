@@ -75,7 +75,7 @@ def paired_bootstrap(units_a, units_b, n_boot, rng):
             tb += ub[idx].sum(0)
         diffs[b] = micro_f1(*ta) - micro_f1(*tb)
     lo, hi = np.percentile(diffs, [2.5, 97.5])
-    p_two = min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean()))
+    p_two = min(1.0, 2 * (min((diffs <= 0).sum(), (diffs >= 0).sum()) + 1) / (n_boot + 1))
     return obs, lo, hi, p_two
 
 

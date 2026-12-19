@@ -29,6 +29,8 @@ wandb/
 *.safetensors
 
 # Generated Outputs, Results & Figures (produced locally on execution)
-results/
+results/*
+!results/v3_audit/
+!results/v3_audit/*.json
 figures/
 *.vllm_pid
