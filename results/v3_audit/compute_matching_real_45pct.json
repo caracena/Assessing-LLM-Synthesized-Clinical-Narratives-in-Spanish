@@ -1,0 +1,37 @@
+{
+  "target_clinical_share": 0.446249,
+  "target_total_steps": 66378.0,
+  "seed": 42,
+  "unique_split_counts": {
+    "real_train_unique": 24396,
+    "real_val_unique": 1284,
+    "cowese_train_unique": 238934,
+    "cowese_val_unique": 12576,
+    "train_val_hash_overlap": 0
+  },
+  "upsampled_counts": {
+    "train_clinical_rows": 192548,
+    "train_cowese_rows": 238934,
+    "train_total_docs": 431482,
+    "train_clinical_share": 0.446248,
+    "val_clinical_rows": 10135,
+    "val_cowese_rows": 12576,
+    "val_total_docs": 22711,
+    "val_clinical_share": 0.44626
+  },
+  "windows_and_tokens": {
+    "train_windows": 701673,
+    "train_tokens": 208630273,
+    "val_windows": 37027,
+    "val_tokens": 11059344
+  },
+  "steps_per_epoch": 21928,
+  "epochs_for_66378_steps": 3.0271,
+  "effective_real_seed_epochs": 23.89,
+  "effective_cowese_epochs": 3.027,
+  "token_exposure_ratio_vs_27b": 1.001,
+  "files": {
+    "train_csv": "runs/v3_clean/real_45pct_train.csv",
+    "val_csv": "runs/v3_clean/real_45pct_val.csv"
+  }
+}

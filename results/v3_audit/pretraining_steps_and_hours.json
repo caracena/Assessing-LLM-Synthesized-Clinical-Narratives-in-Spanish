@@ -457,5 +457,38 @@
     }
   ],
   "total_verification_round_gpu_hours": 42.864,
-  "grand_total_v3_gpu_hours": 186.016
+  "proportion_matched_round_jobs": [
+    {
+      "job_id": "1148351",
+      "job_name": "pt3_real45",
+      "elapsed": "13:48:28",
+      "gpu_hours": 13.8078,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "min_saved_eval_500": {
+        "approx_step": 66000,
+        "epoch": 3.01,
+        "eval_loss": 0.836
+      },
+      "final_eval_loss": 0.8367
+    },
+    {
+      "job_id": "1148352",
+      "job_name": "v3_evr45n",
+      "elapsed": "02:15:36",
+      "gpu_hours": 2.26,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    {
+      "job_id": "1148353",
+      "job_name": "v3_evr45p",
+      "elapsed": "06:37:41",
+      "gpu_hours": 6.6281,
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    }
+  ],
+  "total_proportion_matched_gpu_hours": 22.696,
+  "grand_total_v3_gpu_hours": 208.712
 }
